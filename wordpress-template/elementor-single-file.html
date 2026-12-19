@@ -51,6 +51,7 @@ body.admin-bar.foh-page,
 html:has(.foh-page) {
   overflow-x: clip;
   height: auto;
+  scroll-behavior: smooth;
   scrollbar-width: thin;
   scrollbar-color: #0275b8 #081824;
 }
@@ -632,17 +633,17 @@ a.foh-utility-item:hover {
   pointer-events: auto;
   width: min(var(--foh-container), 100%);
   margin-inline: auto;
-  padding: 8px 18px;
+  padding: 8px 4px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(8, 24, 36, 0.08);
-  box-shadow: 0 8px 24px -16px rgba(8, 24, 36, 0.12);
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid transparent;
+  box-shadow: none;
   transition:
     max-width 0.52s var(--foh-ease),
     padding 0.52s var(--foh-ease),
@@ -656,11 +657,11 @@ a.foh-utility-item:hover {
   max-width: 1220px;
   padding: 7px 18px;
   border-radius: 999px;
-  background: rgba(234, 245, 252, 0.92);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
   border-color: rgba(8, 24, 36, 0.12);
-  box-shadow: 0 20px 44px -14px rgba(8, 24, 36, 0.18), 0 1px 0 rgba(255, 255, 255, 0.85) inset;
+  box-shadow: 0 20px 44px -14px rgba(8, 24, 36, 0.18), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
 }
 
 .foh-brand {
@@ -916,9 +917,10 @@ a.foh-utility-item:hover {
   font-size: 13px;
   font-weight: 700;
   line-height: 1.25;
+  color: var(--foh-navy-deep);
 }
 
-.foh-mega-item span {
+:where(.foh-mega-item) span:not(.foh-mega-badge) {
   font-size: 12px;
   color: var(--foh-ink-muted);
   line-height: 1.35;
@@ -932,13 +934,17 @@ a.foh-utility-item:hover {
   width: 100%;
 }
 
-.foh-mega-badge {
+.foh-page .foh-mega-item .foh-mega-badge {
   font-size: 10px;
   font-weight: 800;
-  padding: 2px 7px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  padding: 4px 8px;
   border-radius: 999px;
   background: var(--foh-accent);
   color: #ffffff;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .foh-mega-all-link {
@@ -1279,7 +1285,7 @@ a.foh-utility-item:hover {
    ========================================================================== */
 .foh-hero {
   position: relative;
-  padding-top: calc(146px + var(--foh-wp-offset));
+  padding-top: calc(140px + var(--foh-wp-offset));
   padding-bottom: 44px;
   background: linear-gradient(180deg, #dff1fa 0%, #ebf6fc 55%, #f5fafe 100%);
   overflow: hidden;
@@ -1598,9 +1604,16 @@ a.foh-utility-item:hover {
   padding: 5px 6px 5px 18px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.98);
+  transition: box-shadow 0.2s var(--foh-ease);
 }
 
-.foh-search-input {
+.foh-hs-pill:has(.foh-search-input:focus-visible) {
+  box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.45);
+}
+
+.foh-search-input,
+.foh-page .foh-search-input:focus,
+.foh-page .foh-search-input:focus-visible {
   flex: 1;
   min-width: 0;
   border: 0;
@@ -1609,6 +1622,7 @@ a.foh-utility-item:hover {
   font-size: 14.5px;
   font-weight: 500;
   outline: none;
+  box-shadow: none;
 }
 
 .foh-search-input::placeholder {
@@ -2614,41 +2628,13 @@ a.foh-utility-item:hover {
   flex-shrink: 0;
 }
 
-/* Quick-Step Dot Navigation + Active Modal Action inside Sticky Stage */
+/* Practice Overview Modal Trigger inside Sticky Stage */
 .foh-tools-stage-foot {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 12px;
   flex-wrap: wrap;
-}
-
-.foh-tools-step-dots {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.foh-tools-dot {
-  width: 30px;
-  height: 30px;
-  border-radius: 999px;
-  border: 1px solid var(--foh-border-strong);
-  background: #ffffff;
-  color: var(--foh-ink-muted);
-  font-family: var(--foh-font-display);
-  font-size: 11.5px;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  cursor: pointer;
-  transition: all 0.25s var(--foh-ease);
-}
-
-.foh-tools-dot.is-active,
-.foh-tools-dot:hover {
-  background: var(--foh-navy-deep);
-  border-color: var(--foh-navy-deep);
-  color: #ffffff;
 }
 
 /* Editorial Hairline Index Ledger (Replaces 7 AI White Pill Boxes) */
@@ -5350,15 +5336,6 @@ html.foh-scroll-ready .foh-reveal.is-in-view {
             </div>
 
             <div class="foh-tools-stage-foot">
-              <div class="foh-tools-step-dots" aria-label="Switch HR practice preview">
-                <button type="button" class="foh-tools-dot is-active" data-step-target="recruitment">01</button>
-                <button type="button" class="foh-tools-dot" data-step-target="outsourcing">02</button>
-                <button type="button" class="foh-tools-dot" data-step-target="training">03</button>
-                <button type="button" class="foh-tools-dot" data-step-target="performance">04</button>
-                <button type="button" class="foh-tools-dot" data-step-target="od">05</button>
-                <button type="button" class="foh-tools-dot" data-step-target="diagnostics">06</button>
-                <button type="button" class="foh-tools-dot" data-step-target="strategy">07</button>
-              </div>
               <button type="button" class="foh-btn foh-btn-secondary foh-btn-sm" id="foh-tools-preview-cta" data-open-service="recruitment">
                 <span>Practice Overview</span>
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -7446,11 +7423,15 @@ window.FO_WP_MEDIA = {
     document.querySelectorAll("a[href^='#']").forEach(function (anchor) {
       anchor.addEventListener("click", function (e) {
         var id = anchor.getAttribute("href").slice(1);
-        if (!id) return;
+        if (!id || id === "top") {
+          e.preventDefault();
+          smoothScrollToTarget(0, 0);
+          return;
+        }
         var targetEl = document.getElementById(id);
         if (targetEl) {
           e.preventDefault();
-          smoothScrollToTarget(targetEl, -86);
+          smoothScrollToTarget(targetEl === document.body ? 0 : targetEl, targetEl === document.body ? 0 : -86);
         }
       });
     });
@@ -7476,7 +7457,6 @@ window.FO_WP_MEDIA = {
     var previewTitle = document.getElementById("foh-tools-preview-title");
     var previewBadge = document.getElementById("foh-tools-index-badge");
     var previewCta = document.getElementById("foh-tools-preview-cta");
-    var stepDots = Array.prototype.slice.call(document.querySelectorAll(".foh-tools-dot[data-step-target]"));
     var cards = Array.prototype.slice.call(document.querySelectorAll("#foh-bento-grid .foh-card"));
     if (!cards.length) return;
 
@@ -7569,11 +7549,6 @@ window.FO_WP_MEDIA = {
       cards.forEach(function (c) { c.classList.remove("is-focus-card"); });
       card.classList.add("is-focus-card");
 
-      stepDots.forEach(function (dot) {
-        if (dot.getAttribute("data-step-target") === serviceId) dot.classList.add("is-active");
-        else dot.classList.remove("is-active");
-      });
-
       if (previewCta && serviceId) {
         previewCta.setAttribute("data-open-service", serviceId);
       }
@@ -7593,21 +7568,6 @@ window.FO_WP_MEDIA = {
     cards.forEach(function (card) {
       card.addEventListener("mouseenter", function () { activateCard(card); });
       card.addEventListener("focusin", function () { activateCard(card); });
-    });
-
-    stepDots.forEach(function (dot) {
-      dot.addEventListener("click", function () {
-        var targetId = dot.getAttribute("data-step-target");
-        var match = cards.find(function (c) { return c.getAttribute("data-service-id") === targetId; });
-        if (match) {
-          activateCard(match);
-          if (window.innerWidth < 992) {
-            match.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
-          } else {
-            smoothScrollToTarget(match, -132);
-          }
-        }
-      });
     });
 
     if ("IntersectionObserver" in window && window.innerWidth >= 992) {
@@ -7808,41 +7768,62 @@ window.FO_WP_MEDIA = {
   }
 
   /* ------------------------------------------------------------------------
-     12. GSAP + ScrollTrigger + Lenis 1.3 RAF Choreography
+     12. Unified Lenis Smooth Inertia + GSAP ScrollTrigger Ticker Sync
      ------------------------------------------------------------------------ */
-  function initGraceChoreography(preloaderReadyPromise) {
-    var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reducedMotion) return;
+  function initSmoothLenis() {
+    if (typeof window.Lenis !== "function") return null;
+    try {
+      var lenis = new window.Lenis({
+        lerp: 0.085,
+        smoothWheel: true,
+        smoothTouch: false,
+        wheelMultiplier: 1.0,
+        touchMultiplier: 1.5
+      });
+      window.__fohLenis = lenis;
 
-    var lenis = null;
-    if (typeof window.Lenis === "function") {
-      try {
-        lenis = new window.Lenis({
-          duration: 1.3,
-          easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
-          direction: "vertical",
-          smooth: true,
-          smoothWheel: true,
-          smoothTouch: false,
-          wheelMultiplier: 1.05
-        });
-        window.__fohLenis = lenis;
-
-        if (window.gsap && window.ScrollTrigger) {
+      if (window.gsap && typeof window.gsap.ticker === "object") {
+        if (window.ScrollTrigger) {
           lenis.on("scroll", window.ScrollTrigger.update);
         }
-
-        function raf(time) {
+        window.gsap.ticker.add(function (time) {
+          lenis.raf(time * 1000);
+        });
+        window.gsap.ticker.lagSmoothing(0);
+      } else {
+        var raf = function (time) {
           lenis.raf(time);
           window.requestAnimationFrame(raf);
-        }
+        };
         window.requestAnimationFrame(raf);
+      }
 
-        window.addEventListener("load", function () {
-          if (lenis) lenis.resize();
+      if (typeof window.ResizeObserver === "function" && document.body) {
+        var ro = new window.ResizeObserver(function () {
+          lenis.resize();
           if (window.ScrollTrigger) window.ScrollTrigger.refresh();
         });
-      } catch (_err) { /* fallback to native scroll */ }
+        ro.observe(document.body);
+      }
+
+      window.addEventListener("load", function () {
+        lenis.resize();
+        if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+      });
+
+      return lenis;
+    } catch (_err) {
+      return null;
+    }
+  }
+
+  function initGraceChoreography(preloaderReadyPromise) {
+    initSmoothLenis();
+
+    var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) {
+      initSectionScrollAnimations();
+      return;
     }
 
     if (typeof window.gsap === "function" && typeof window.ScrollTrigger === "function") {

@@ -45,6 +45,7 @@ body.admin-bar.foh-page,
 html:has(.foh-page) {
   overflow-x: clip;
   height: auto;
+  scroll-behavior: smooth;
   scrollbar-width: thin;
   scrollbar-color: #0275b8 #081824;
 }
@@ -626,17 +627,17 @@ a.foh-utility-item:hover {
   pointer-events: auto;
   width: min(var(--foh-container), 100%);
   margin-inline: auto;
-  padding: 8px 18px;
+  padding: 8px 4px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(8, 24, 36, 0.08);
-  box-shadow: 0 8px 24px -16px rgba(8, 24, 36, 0.12);
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid transparent;
+  box-shadow: none;
   transition:
     max-width 0.52s var(--foh-ease),
     padding 0.52s var(--foh-ease),
@@ -650,11 +651,11 @@ a.foh-utility-item:hover {
   max-width: 1220px;
   padding: 7px 18px;
   border-radius: 999px;
-  background: rgba(234, 245, 252, 0.92);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
   border-color: rgba(8, 24, 36, 0.12);
-  box-shadow: 0 20px 44px -14px rgba(8, 24, 36, 0.18), 0 1px 0 rgba(255, 255, 255, 0.85) inset;
+  box-shadow: 0 20px 44px -14px rgba(8, 24, 36, 0.18), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
 }
 
 .foh-brand {
@@ -910,9 +911,10 @@ a.foh-utility-item:hover {
   font-size: 13px;
   font-weight: 700;
   line-height: 1.25;
+  color: var(--foh-navy-deep);
 }
 
-.foh-mega-item span {
+:where(.foh-mega-item) span:not(.foh-mega-badge) {
   font-size: 12px;
   color: var(--foh-ink-muted);
   line-height: 1.35;
@@ -926,13 +928,17 @@ a.foh-utility-item:hover {
   width: 100%;
 }
 
-.foh-mega-badge {
+.foh-page .foh-mega-item .foh-mega-badge {
   font-size: 10px;
   font-weight: 800;
-  padding: 2px 7px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  padding: 4px 8px;
   border-radius: 999px;
   background: var(--foh-accent);
   color: #ffffff;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .foh-mega-all-link {
@@ -1273,7 +1279,7 @@ a.foh-utility-item:hover {
    ========================================================================== */
 .foh-hero {
   position: relative;
-  padding-top: calc(146px + var(--foh-wp-offset));
+  padding-top: calc(140px + var(--foh-wp-offset));
   padding-bottom: 44px;
   background: linear-gradient(180deg, #dff1fa 0%, #ebf6fc 55%, #f5fafe 100%);
   overflow: hidden;
@@ -1592,9 +1598,16 @@ a.foh-utility-item:hover {
   padding: 5px 6px 5px 18px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.98);
+  transition: box-shadow 0.2s var(--foh-ease);
 }
 
-.foh-search-input {
+.foh-hs-pill:has(.foh-search-input:focus-visible) {
+  box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.45);
+}
+
+.foh-search-input,
+.foh-page .foh-search-input:focus,
+.foh-page .foh-search-input:focus-visible {
   flex: 1;
   min-width: 0;
   border: 0;
@@ -1603,6 +1616,7 @@ a.foh-utility-item:hover {
   font-size: 14.5px;
   font-weight: 500;
   outline: none;
+  box-shadow: none;
 }
 
 .foh-search-input::placeholder {
@@ -2608,41 +2622,13 @@ a.foh-utility-item:hover {
   flex-shrink: 0;
 }
 
-/* Quick-Step Dot Navigation + Active Modal Action inside Sticky Stage */
+/* Practice Overview Modal Trigger inside Sticky Stage */
 .foh-tools-stage-foot {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 12px;
   flex-wrap: wrap;
-}
-
-.foh-tools-step-dots {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.foh-tools-dot {
-  width: 30px;
-  height: 30px;
-  border-radius: 999px;
-  border: 1px solid var(--foh-border-strong);
-  background: #ffffff;
-  color: var(--foh-ink-muted);
-  font-family: var(--foh-font-display);
-  font-size: 11.5px;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  cursor: pointer;
-  transition: all 0.25s var(--foh-ease);
-}
-
-.foh-tools-dot.is-active,
-.foh-tools-dot:hover {
-  background: var(--foh-navy-deep);
-  border-color: var(--foh-navy-deep);
-  color: #ffffff;
 }
 
 /* Editorial Hairline Index Ledger (Replaces 7 AI White Pill Boxes) */

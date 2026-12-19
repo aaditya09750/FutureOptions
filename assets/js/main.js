@@ -1349,11 +1349,15 @@
     document.querySelectorAll("a[href^='#']").forEach(function (anchor) {
       anchor.addEventListener("click", function (e) {
         var id = anchor.getAttribute("href").slice(1);
-        if (!id) return;
+        if (!id || id === "top") {
+          e.preventDefault();
+          smoothScrollToTarget(0, 0);
+          return;
+        }
         var targetEl = document.getElementById(id);
         if (targetEl) {
           e.preventDefault();
-          smoothScrollToTarget(targetEl, -86);
+          smoothScrollToTarget(targetEl === document.body ? 0 : targetEl, targetEl === document.body ? 0 : -86);
         }
       });
     });
@@ -1379,7 +1383,6 @@
     var previewTitle = document.getElementById("foh-tools-preview-title");
     var previewBadge = document.getElementById("foh-tools-index-badge");
     var previewCta = document.getElementById("foh-tools-preview-cta");
-    var stepDots = Array.prototype.slice.call(document.querySelectorAll(".foh-tools-dot[data-step-target]"));
     var cards = Array.prototype.slice.call(document.querySelectorAll("#foh-bento-grid .foh-card"));
     if (!cards.length) return;
 
@@ -1472,11 +1475,6 @@
       cards.forEach(function (c) { c.classList.remove("is-focus-card"); });
       card.classList.add("is-focus-card");
 
-      stepDots.forEach(function (dot) {
-        if (dot.getAttribute("data-step-target") === serviceId) dot.classList.add("is-active");
-        else dot.classList.remove("is-active");
-      });
-
       if (previewCta && serviceId) {
         previewCta.setAttribute("data-open-service", serviceId);
       }
@@ -1496,21 +1494,6 @@
     cards.forEach(function (card) {
       card.addEventListener("mouseenter", function () { activateCard(card); });
       card.addEventListener("focusin", function () { activateCard(card); });
-    });
-
-    stepDots.forEach(function (dot) {
-      dot.addEventListener("click", function () {
-        var targetId = dot.getAttribute("data-step-target");
-        var match = cards.find(function (c) { return c.getAttribute("data-service-id") === targetId; });
-        if (match) {
-          activateCard(match);
-          if (window.innerWidth < 992) {
-            match.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
-          } else {
-            smoothScrollToTarget(match, -132);
-          }
-        }
-      });
     });
 
     if ("IntersectionObserver" in window && window.innerWidth >= 992) {
@@ -1711,41 +1694,62 @@
   }
 
   /* ------------------------------------------------------------------------
-     12. GSAP + ScrollTrigger + Lenis 1.3 RAF Choreography
+     12. Unified Lenis Smooth Inertia + GSAP ScrollTrigger Ticker Sync
      ------------------------------------------------------------------------ */
-  function initGraceChoreography(preloaderReadyPromise) {
-    var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reducedMotion) return;
+  function initSmoothLenis() {
+    if (typeof window.Lenis !== "function") return null;
+    try {
+      var lenis = new window.Lenis({
+        lerp: 0.085,
+        smoothWheel: true,
+        smoothTouch: false,
+        wheelMultiplier: 1.0,
+        touchMultiplier: 1.5
+      });
+      window.__fohLenis = lenis;
 
-    var lenis = null;
-    if (typeof window.Lenis === "function") {
-      try {
-        lenis = new window.Lenis({
-          duration: 1.3,
-          easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
-          direction: "vertical",
-          smooth: true,
-          smoothWheel: true,
-          smoothTouch: false,
-          wheelMultiplier: 1.05
-        });
-        window.__fohLenis = lenis;
-
-        if (window.gsap && window.ScrollTrigger) {
+      if (window.gsap && typeof window.gsap.ticker === "object") {
+        if (window.ScrollTrigger) {
           lenis.on("scroll", window.ScrollTrigger.update);
         }
-
-        function raf(time) {
+        window.gsap.ticker.add(function (time) {
+          lenis.raf(time * 1000);
+        });
+        window.gsap.ticker.lagSmoothing(0);
+      } else {
+        var raf = function (time) {
           lenis.raf(time);
           window.requestAnimationFrame(raf);
-        }
+        };
         window.requestAnimationFrame(raf);
+      }
 
-        window.addEventListener("load", function () {
-          if (lenis) lenis.resize();
+      if (typeof window.ResizeObserver === "function" && document.body) {
+        var ro = new window.ResizeObserver(function () {
+          lenis.resize();
           if (window.ScrollTrigger) window.ScrollTrigger.refresh();
         });
-      } catch (_err) { /* fallback to native scroll */ }
+        ro.observe(document.body);
+      }
+
+      window.addEventListener("load", function () {
+        lenis.resize();
+        if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+      });
+
+      return lenis;
+    } catch (_err) {
+      return null;
+    }
+  }
+
+  function initGraceChoreography(preloaderReadyPromise) {
+    initSmoothLenis();
+
+    var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) {
+      initSectionScrollAnimations();
+      return;
     }
 
     if (typeof window.gsap === "function" && typeof window.ScrollTrigger === "function") {
