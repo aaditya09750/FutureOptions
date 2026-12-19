@@ -301,6 +301,58 @@
     }
   };
 
+  var MASTERCLASS_DETAILS = {
+    "sales-bd": {
+      kicker: "01 / Sales · 19 Feb 2027 · Featured",
+      title: "Sales and Business Development Masterclass",
+      summary:
+        "Equip commercial leads and relationship managers to qualify high-value B2B & institutional accounts, structure consultative pipelines, and close multi-year contracts cleanly.",
+      deliverables: [
+        "Date & Venue: 19 February 2027 (1-Day Intensive) · 13th Floor, DTB Center, Kampala",
+        "Investment: UGX 500,000 per participant (includes materials, worksheets & certificate)",
+        "Modules: Account Qualification, Value Proposition Framing, Pipeline Discipline & Objection Handling",
+        "Practical boardroom role-plays tailored for Ugandan banking, telecom, health & B2B sectors"
+      ],
+      externalUrl: "https://future-options-websites-site1html.vercel.app"
+    },
+    "ai-workplace": {
+      kicker: "02 / Digital & AI · 26 Feb 2027",
+      title: "Practical AI Skills for the Modern Workplace",
+      summary:
+        "Move from ad-hoc experimenting to safe, repeatable AI workflows for executive communication, board reporting, spreadsheet checks, and SOP preparation.",
+      deliverables: [
+        "Date & Venue: 26 February 2027 (1-Day Intensive · In-Person) · Kampala",
+        "Investment: UGX 500,000 per participant (laptop lab exercises & prompt handbook included)",
+        "Modules: Structured Prompting Frameworks, Confidentiality Guardrails & Data Privacy Habits",
+        "Built specifically for HR, Finance, Operations, Program & Corporate Affairs professionals"
+      ]
+    },
+    "management-supervisory": {
+      kicker: "03 / Leadership · 19 Mar 2027",
+      title: "Management and Supervisory Skills Development",
+      summary:
+        "Bridge the shift from technical contributor to confident people manager through objective task delegation, regular 1:1 coaching, and early performance reviews.",
+      deliverables: [
+        "Date & Venue: 19 March 2027 (1-Day Intensive · In-Person) · Kampala",
+        "Investment: UGX 500,000 per participant (supervisor playbook & appraisal scripts included)",
+        "Modules: Accountability Delegation, Difficult Conversations, Coaching & Probation Reviews",
+        "Pairs seamlessly with Future Options SMART Goal Tracker methodology"
+      ]
+    },
+    "effective-communication": {
+      kicker: "04 / Communication · 26 Mar 2027",
+      title: "Effective Workplace Communication",
+      summary:
+        "Sharpen executive memos, boardroom updates, cross-team alignment, and sensitive stakeholder conversations with structured clarity.",
+      deliverables: [
+        "Date & Venue: 26 March 2027 (1-Day Intensive · In-Person) · Kampala",
+        "Investment: UGX 450,000 per participant (writing clinic & presentation toolkit included)",
+        "Modules: Executive Pyramid Principle, Concise Emailing, Active Listening & Stakeholder Buy-In",
+        "Practical communication simulations reviewed live by senior Kampala facilitators"
+      ]
+    }
+  };
+
   function resolveMediaUrl(rawPath) {
     if (!rawPath) return "";
     var map = window.FO_WP_MEDIA || {};
@@ -714,29 +766,85 @@
       if (e.key === "Escape" && !modal.hasAttribute("hidden")) closeModal();
     });
 
+    function openServiceModal(key) {
+      var data = PRACTICE_DETAILS[key];
+      if (!data) return;
+
+      var itemsHtml = data.deliverables.map(function (d) { return "<li>" + d + "</li>"; }).join("");
+      var isTracker = key === "smart-tracker";
+      var actionLabel = isTracker ? "Request a Live Demo" : "Discuss This Service";
+      var href = isTracker && window.FO_DEMO_URL ? window.FO_DEMO_URL : getConsultUrl("Inquiry: " + data.title);
+
+      var bodyHtml =
+        '<p class="foh-modal-desc">' + data.description + "</p>" +
+        '<ul class="foh-modal-list">' + itemsHtml + "</ul>" +
+        '<p class="foh-modal-meta">' + data.meta + "</p>" +
+        '<div class="foh-modal-actions">' +
+        '<a href="' + href + '" class="foh-btn foh-btn-primary">' + actionLabel + "</a>" +
+        '<button type="button" class="foh-btn foh-btn-outline" data-modal-dismiss>Close</button>' +
+        "</div>";
+
+      openModal(data.kicker, data.title, bodyHtml);
+      var dismissBtn = bodyEl.querySelector("[data-modal-dismiss]");
+      if (dismissBtn) dismissBtn.addEventListener("click", closeModal);
+    }
+
+    function openMasterclassModal(key) {
+      var mc = MASTERCLASS_DETAILS[key];
+      if (!mc) return;
+
+      var itemsHtml = mc.deliverables.map(function (d) { return "<li>" + d + "</li>"; }).join("");
+      var reserveHref = getConsultUrl("Masterclass Registration: " + mc.title);
+      var extBtn = mc.externalUrl
+        ? '<a href="' + mc.externalUrl + '" target="_blank" rel="noopener noreferrer" class="foh-btn foh-btn-outline">Open Programme Page</a>'
+        : "";
+
+      var bodyHtml =
+        '<p class="foh-modal-desc">' + mc.summary + "</p>" +
+        '<ul class="foh-modal-list">' + itemsHtml + "</ul>" +
+        '<div class="foh-modal-actions">' +
+        '<a href="' + reserveHref + '" class="foh-btn foh-btn-primary">Reserve Seat / Inquire</a>' +
+        extBtn +
+        '<button type="button" class="foh-btn foh-btn-outline" data-modal-dismiss>Close</button>' +
+        "</div>";
+
+      openModal(mc.kicker, mc.title, bodyHtml);
+      var dismissBtn = bodyEl.querySelector("[data-modal-dismiss]");
+      if (dismissBtn) dismissBtn.addEventListener("click", closeModal);
+    }
+
     document.querySelectorAll("[data-open-service]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var key = btn.getAttribute("data-open-service");
-        var data = PRACTICE_DETAILS[key];
-        if (!data) return;
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        openServiceModal(btn.getAttribute("data-open-service"));
+      });
+    });
 
-        var itemsHtml = data.deliverables.map(function (d) { return "<li>" + d + "</li>"; }).join("");
-        var isTracker = key === "smart-tracker";
-        var actionLabel = isTracker ? "Request a Live Demo" : "Discuss This Service";
-        var href = isTracker && window.FO_DEMO_URL ? window.FO_DEMO_URL : getConsultUrl("Inquiry: " + data.title);
+    document.querySelectorAll("#foh-bento-grid .foh-card[data-service-id]").forEach(function (card) {
+      card.addEventListener("click", function (e) {
+        if (e.target.closest("a, [data-open-service]")) return;
+        openServiceModal(card.getAttribute("data-service-id"));
+      });
+      card.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          if (e.target.closest("a, button")) return;
+          e.preventDefault();
+          openServiceModal(card.getAttribute("data-service-id"));
+        }
+      });
+    });
 
-        var bodyHtml =
-          '<p class="foh-modal-desc">' + data.description + "</p>" +
-          '<ul class="foh-modal-list">' + itemsHtml + "</ul>" +
-          '<p class="foh-modal-meta">' + data.meta + "</p>" +
-          '<div class="foh-modal-actions">' +
-          '<a href="' + href + '" class="foh-btn foh-btn-primary">' + actionLabel + "</a>" +
-          '<button type="button" class="foh-btn foh-btn-outline" data-modal-dismiss>Close</button>' +
-          "</div>";
+    document.querySelectorAll("button[data-open-masterclass]").forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        openMasterclassModal(btn.getAttribute("data-open-masterclass"));
+      });
+    });
 
-        openModal(data.kicker, data.title, bodyHtml);
-        var dismissBtn = bodyEl.querySelector("[data-modal-dismiss]");
-        if (dismissBtn) dismissBtn.addEventListener("click", closeModal);
+    document.querySelectorAll(".foh-mc-card[data-open-masterclass]").forEach(function (card) {
+      card.addEventListener("click", function (e) {
+        if (e.target.closest("a, button")) return;
+        openMasterclassModal(card.getAttribute("data-open-masterclass"));
       });
     });
 
@@ -1186,7 +1294,9 @@
       var id = link.getAttribute("href").slice(1);
       var target = document.getElementById(id);
       return target ? { link: link, target: target } : null;
-    }).filter(Boolean);
+    }).filter(Boolean).sort(function (a, b) {
+      return a.target.getBoundingClientRect().top - b.target.getBoundingClientRect().top;
+    });
 
     var ticking = false;
 
@@ -1211,7 +1321,7 @@
       if (spyTargets.length) {
         var activeItem = null;
         spyTargets.forEach(function (item) {
-          if (item.target.getBoundingClientRect().top <= 165) activeItem = item;
+          if (item.target.getBoundingClientRect().top <= 175) activeItem = item;
         });
         navLinks.forEach(function (l) { l.classList.remove("is-active"); });
         if (activeItem) activeItem.link.classList.add("is-active");
@@ -1276,8 +1386,23 @@
     var activeBuffer = "a";
     var currentServiceId = cards[0].getAttribute("data-service-id") || "";
     var swapToken = 0;
+    var fadeTimer = null;
+    var preloadCache = {};
 
-    function crossfadeTo(resolvedUrl) {
+    cards.forEach(function (c) {
+      var raw = c.getAttribute("data-preview-img");
+      var resolved = resolveMediaUrl(raw);
+      if (resolved && !preloadCache[resolved]) {
+        var pre = new window.Image();
+        pre.src = resolved;
+        if (typeof pre.decode === "function") {
+          pre.decode().catch(function () {});
+        }
+        preloadCache[resolved] = pre;
+      }
+    });
+
+    function runCrossfade(resolvedUrl) {
       if (!imgA || !imgB || !resolvedUrl) return;
       var currentImg = activeBuffer === "a" ? imgA : imgB;
       var nextImg = activeBuffer === "a" ? imgB : imgA;
@@ -1285,20 +1410,61 @@
 
       swapToken += 1;
       var token = swapToken;
+      if (fadeTimer) { clearTimeout(fadeTimer); fadeTimer = null; }
 
-      function commitSwap() {
+      function beginVeilTransition() {
         if (token !== swapToken) return;
-        currentImg.classList.remove("is-active");
-        nextImg.classList.add("is-active");
-        activeBuffer = activeBuffer === "a" ? "b" : "a";
+
+        currentImg.classList.remove("is-instant", "is-active");
+        currentImg.classList.add("is-underlay");
+
+        nextImg.classList.add("is-instant");
+        nextImg.classList.remove("is-underlay", "is-active");
+        if (nextImg.getAttribute("src") !== resolvedUrl) {
+          nextImg.setAttribute("src", resolvedUrl);
+        }
+        void nextImg.offsetWidth;
+        nextImg.classList.remove("is-instant");
+
+        window.requestAnimationFrame(function () {
+          if (token !== swapToken) return;
+          nextImg.classList.add("is-active");
+          activeBuffer = activeBuffer === "a" ? "b" : "a";
+
+          fadeTimer = window.setTimeout(function () {
+            if (token !== swapToken) return;
+            currentImg.classList.add("is-instant");
+            currentImg.classList.remove("is-underlay", "is-active");
+            void currentImg.offsetWidth;
+            currentImg.classList.remove("is-instant");
+          }, 640);
+        });
       }
 
-      nextImg.onload = commitSwap;
-      nextImg.onerror = commitSwap;
-      nextImg.setAttribute("src", resolvedUrl);
-      if (nextImg.complete && nextImg.naturalWidth > 0) {
-        commitSwap();
+      var loader = preloadCache[resolvedUrl];
+      if (loader && loader.complete && loader.naturalWidth > 0) {
+        if (typeof loader.decode === "function") {
+          loader.decode().then(beginVeilTransition).catch(beginVeilTransition);
+        } else {
+          beginVeilTransition();
+        }
+      } else {
+        var temp = new window.Image();
+        temp.onload = function () {
+          preloadCache[resolvedUrl] = temp;
+          if (typeof temp.decode === "function") {
+            temp.decode().then(beginVeilTransition).catch(beginVeilTransition);
+          } else {
+            beginVeilTransition();
+          }
+        };
+        temp.onerror = beginVeilTransition;
+        temp.src = resolvedUrl;
       }
+    }
+
+    function crossfadeTo(resolvedUrl) {
+      runCrossfade(resolvedUrl);
     }
 
     function activateCard(card) {
@@ -1341,7 +1507,7 @@
           if (window.innerWidth < 992) {
             match.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
           } else {
-            smoothScrollToTarget(match, -120);
+            smoothScrollToTarget(match, -132);
           }
         }
       });
@@ -1593,15 +1759,40 @@
           { yPercent: 0, opacity: 1, duration: 0.78, stagger: 0.1, ease: "power3.out", clearProps: "transform,opacity" }
         );
         gsap.fromTo(".foh-hero-backdrop img",
-          { scale: 1.08 },
+          { scale: 1.07 },
           { scale: 1, duration: 1.15, ease: "power2.out", clearProps: "transform" }
         );
+        ScrollTrigger.refresh();
       });
 
-      gsap.to(".foh-hero-backdrop img", {
-        yPercent: 8,
+      gsap.fromTo(".foh-hero-backdrop",
+        { yPercent: -6 },
+        {
+          yPercent: 8,
+          ease: "none",
+          force3D: true,
+          scrollTrigger: {
+            trigger: ".foh-hero",
+            start: "top top",
+            end: "bottom top",
+            scrub: 1.15,
+            invalidateOnRefresh: true
+          }
+        }
+      );
+
+      gsap.to(".foh-hero-stage-top", {
+        y: -12,
         ease: "none",
-        scrollTrigger: { trigger: ".foh-hero-stage", start: "top bottom", end: "bottom top", scrub: 1 }
+        force3D: true,
+        scrollTrigger: { trigger: ".foh-hero", start: "top top", end: "bottom top", scrub: 1 }
+      });
+
+      gsap.to(".foh-hero-search-dock", {
+        y: -8,
+        ease: "none",
+        force3D: true,
+        scrollTrigger: { trigger: ".foh-hero", start: "top top", end: "bottom top", scrub: 1 }
       });
 
       gsap.to(".foh-who-frame img", {
