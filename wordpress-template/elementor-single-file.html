@@ -363,7 +363,7 @@ html:has(.foh-page)::-webkit-scrollbar-thumb:hover {
 }
 
 /* ==========================================================================
-   1. EXECUTIVE PRELOADER (#foh-preloader)
+   1. ARCHITECTURAL 4-CURTAIN PRELOADER (#foh-preloader)
    ========================================================================== */
 body.elementor-editor-active .foh-preloader,
 .foh-preloader.is-skipped {
@@ -375,48 +375,99 @@ body.elementor-editor-active .foh-preloader,
   inset: 0;
   top: var(--foh-wp-offset);
   z-index: 99990;
-  background: radial-gradient(circle at 50% 38%, #0f324a 0%, #081824 68%);
   color: #ffffff;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: clamp(20px, 3vw, 34px) clamp(20px, 4vw, 48px);
-  overflow: hidden;
-  transition:
-    transform 0.72s var(--foh-ease),
-    opacity 0.55s var(--foh-ease),
-    visibility 0.72s;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  pointer-events: all;
+  visibility: visible;
 }
 
 .foh-preloader.is-done {
-  transform: translate3d(0, -102%, 0);
-  opacity: 0;
-  visibility: hidden;
   pointer-events: none;
 }
 
-.foh-pre-grid {
-  position: absolute;
+.foh-pre-curtains {
+  position: fixed;
   inset: 0;
+  top: var(--foh-wp-offset);
+  z-index: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  isolation: isolate;
   pointer-events: none;
 }
 
-.foh-pre-grid span {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: rgba(255, 255, 255, 0.055);
+.foh-pre-panel {
+  position: relative;
+  width: calc(100% + 2px);
+  margin-left: -1px;
+  height: 100%;
+  background: linear-gradient(180deg, #040d14 0%, #081824 55%, #0d2538 100%);
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.64s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+  backface-visibility: hidden;
 }
 
-.foh-pre-grid span:nth-child(1) { left: 20%; }
-.foh-pre-grid span:nth-child(2) { left: 50%; }
-.foh-pre-grid span:nth-child(3) { left: 80%; }
+.foh-pre-panel + .foh-pre-panel {
+  box-shadow: inset 1px 0 0 rgba(125, 211, 252, 0.065);
+}
+
+.foh-preloader.is-done .foh-pre-panel {
+  transform: translate3d(0, -102%, 0);
+}
+
+.foh-preloader.is-done .foh-pre-panel:nth-child(2) { transition-delay: 0.055s; }
+.foh-preloader.is-done .foh-pre-panel:nth-child(3) { transition-delay: 0.11s; }
+.foh-preloader.is-done .foh-pre-panel:nth-child(4) { transition-delay: 0.165s; }
+
+.foh-pre-ambient {
+  position: fixed;
+  inset: 0;
+  top: var(--foh-wp-offset);
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 68% 48% at 50% 44%, rgba(2, 117, 184, 0.16) 0%, rgba(8, 24, 36, 0) 72%);
+  transition: opacity 0.26s ease;
+}
+
+.foh-pre-frame {
+  position: fixed;
+  inset: clamp(16px, 2.6vw, 28px);
+  top: calc(clamp(16px, 2.6vw, 28px) + var(--foh-wp-offset));
+  z-index: 2;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+
+.foh-preloader.is-exiting .foh-pre-ambient,
+.foh-preloader.is-exiting .foh-pre-frame,
+.foh-preloader.is-done .foh-pre-ambient,
+.foh-preloader.is-done .foh-pre-frame {
+  opacity: 0;
+}
+
+.foh-pre-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: rgba(125, 211, 252, 0.26);
+  border-style: solid;
+  border-width: 0;
+}
+
+.foh-pre-corner.tl { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+.foh-pre-corner.tr { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
+.foh-pre-corner.bl { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+.foh-pre-corner.br { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
 
 .foh-pre-top,
 .foh-pre-bottom {
-  position: relative;
-  z-index: 2;
+  position: absolute;
+  left: 16px;
+  right: 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -424,123 +475,148 @@ body.elementor-editor-active .foh-preloader,
   font-family: var(--foh-font-display);
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.62);
+  line-height: 1.2;
+}
+
+.foh-pre-top {
+  top: 12px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.foh-pre-bottom {
+  bottom: 12px;
+  color: rgba(125, 211, 252, 0.56);
+}
+
+.foh-pre-cert {
+  color: rgba(125, 211, 252, 0.62);
 }
 
 .foh-pre-status {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   color: #e0f2fe;
 }
 
 .foh-pre-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
+  flex-shrink: 0;
   background: var(--foh-accent-bright);
-  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.25);
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.2);
+  transition: background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.foh-preloader.is-ready .foh-pre-dot {
+  background: #34d399;
+  box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.24);
 }
 
 .foh-pre-center {
   position: relative;
   z-index: 2;
-  width: min(640px, 100%);
-  margin-inline: auto;
+  width: min(540px, 90vw);
   display: flex;
   flex-direction: column;
+  align-items: stretch;
   gap: 28px;
+  transition: opacity 0.24s ease, transform 0.28s var(--foh-ease);
+}
+
+.foh-preloader.is-exiting .foh-pre-center,
+.foh-preloader.is-done .foh-pre-center {
+  opacity: 0;
+  transform: translateY(-14px);
 }
 
 .foh-pre-brand-row {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 22px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(125, 211, 252, 0.14);
 }
 
 .foh-pre-logo-img {
-  height: clamp(58px, 7vw, 76px);
+  height: clamp(50px, 6.2vw, 64px);
   width: auto;
+  flex-shrink: 0;
+}
+
+.foh-pre-brand-copy {
+  padding-left: 22px;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  min-width: 0;
 }
 
 .foh-pre-brand-copy strong {
   display: block;
   font-family: var(--foh-font-display);
-  font-size: clamp(1.35rem, 2.4vw, 1.95rem);
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.04em;
   color: #ffffff;
+  line-height: 1.18;
 }
 
 .foh-pre-brand-copy span {
   display: block;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: #7dd3fc;
-  margin-top: 4px;
+  margin-top: 5px;
 }
 
 .foh-pre-meter-wrap {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 11px;
 }
 
 .foh-pre-meter-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
 }
 
 .foh-pre-meter-label {
-  font-size: 12px;
-  letter-spacing: 0.1em;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.56);
 }
 
 .foh-pre-pct {
   font-family: var(--foh-font-display);
-  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  font-size: clamp(2.15rem, 4.2vw, 3.1rem);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   line-height: 1;
+  letter-spacing: -0.02em;
   color: #ffffff;
 }
 
 .foh-pre-track {
   position: relative;
-  height: 3px;
-  background: rgba(255, 255, 255, 0.14);
-  border-radius: 999px;
+  height: 2px;
+  background: rgba(125, 211, 252, 0.16);
+  overflow: hidden;
 }
 
 .foh-pre-fill {
   position: relative;
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #0275b8, #38bdf8);
-  border-radius: 999px;
-  transition: width 0.16s linear;
-}
-
-.foh-pre-fill::after {
-  content: "";
-  position: absolute;
-  right: -4px;
-  top: 50%;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #ffffff;
-  border: 2px solid #38bdf8;
-  transform: translateY(-50%);
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.9);
+  background: linear-gradient(90deg, #0275b8 0%, #38bdf8 100%);
+  transition: width 0.14s linear;
 }
 
 /* ==========================================================================
@@ -4583,10 +4659,45 @@ html.foh-scroll-ready .foh-reveal.is-in-view {
   }
 }
 
+@media (max-width: 575px) {
+  .foh-pre-frame {
+    inset: 14px;
+    top: calc(14px + var(--foh-wp-offset));
+  }
+
+  .foh-pre-cert,
+  .foh-pre-bottom span:last-child {
+    display: none;
+  }
+
+  .foh-pre-brand-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding-bottom: 18px;
+  }
+
+  .foh-pre-brand-copy {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .foh-marquee-track,
   .foh-who-seal {
     animation: none !important;
+  }
+
+  .foh-pre-panel,
+  .foh-pre-center,
+  .foh-pre-frame {
+    transition: opacity 0.2s ease !important;
+  }
+
+  .foh-preloader.is-done .foh-pre-panel {
+    transform: none;
+    opacity: 0;
   }
 }
 
@@ -4594,34 +4705,55 @@ html.foh-scroll-ready .foh-reveal.is-in-view {
 <div class="foh-page foh-root" id="foh-wp-page">
 <a href="#main" class="foh-skip-link">Skip to content</a>
 
-  <!-- Executive Consultancy Preloader -->
-  <div class="foh-preloader" id="foh-preloader" aria-hidden="true">
-    <div class="foh-pre-grid"><span></span><span></span><span></span></div>
-    <div class="foh-pre-top">
-      <span class="foh-pre-status"><span class="foh-pre-dot"></span> KAMPALA · EAST AFRICA ADVISORY DESK</span>
-      <span>ISO 9001 · 14001 · 45001 CERTIFIED</span>
+  <!-- Architectural 4-Curtain Preloader -->
+  <div class="foh-preloader" id="foh-preloader" role="status" aria-live="polite" aria-label="Loading Future Options Consulting Ltd.">
+    <div class="foh-pre-curtains" aria-hidden="true">
+      <div class="foh-pre-panel"></div>
+      <div class="foh-pre-panel"></div>
+      <div class="foh-pre-panel"></div>
+      <div class="foh-pre-panel"></div>
     </div>
+
+    <div class="foh-pre-ambient" aria-hidden="true"></div>
+
+    <div class="foh-pre-frame" aria-hidden="true">
+      <span class="foh-pre-corner tl"></span>
+      <span class="foh-pre-corner tr"></span>
+      <span class="foh-pre-corner bl"></span>
+      <span class="foh-pre-corner br"></span>
+
+      <div class="foh-pre-top">
+        <span class="foh-pre-status">
+          <span class="foh-pre-dot"></span>
+          <span id="foh-pre-status-text" data-ready-text="PORTFOLIO READY · KAMPALA">KAMPALA ADVISORY DESK</span>
+        </span>
+        <span class="foh-pre-cert">ISO 9001 · 14001 · 45001</span>
+      </div>
+
+      <div class="foh-pre-bottom">
+        <span>UGANDA · KENYA · TANZANIA · RWANDA</span>
+        <span>HR SYSTEMS &amp; EXECUTIVE SEARCH</span>
+      </div>
+    </div>
+
     <div class="foh-pre-center">
       <div class="foh-pre-brand-row">
-        <img src="assets/logo-white.png" alt="" class="foh-pre-logo-img">
+        <img src="assets/logo-white.png" alt="Future Options Consulting Ltd." class="foh-pre-logo-img">
         <div class="foh-pre-brand-copy">
           <strong>FUTURE OPTIONS CONSULTING</strong>
           <span>Attracting Talent · Transforming Organisations</span>
         </div>
       </div>
+
       <div class="foh-pre-meter-wrap">
         <div class="foh-pre-meter-head">
           <span class="foh-pre-meter-label">13th Floor, DTB Center · Since 2006</span>
           <span class="foh-pre-pct" id="foh-pre-pct">0%</span>
         </div>
-        <div class="foh-pre-track">
+        <div class="foh-pre-track" aria-hidden="true">
           <div class="foh-pre-fill" id="foh-pre-fill"></div>
         </div>
       </div>
-    </div>
-    <div class="foh-pre-bottom">
-      <span>UGANDA · KENYA · TANZANIA · RWANDA</span>
-      <span>HR SYSTEMS &amp; EXECUTIVE SEARCH</span>
     </div>
   </div>
 
@@ -6632,12 +6764,13 @@ window.FO_WP_MEDIA = {
   }
 
   /* ------------------------------------------------------------------------
-     1. Preloader Curtain & Initial Hero Kinetic Entrance
+     1. Architectural 4-Curtain Preloader & Two-Stage Resource-Synced Exit
      ------------------------------------------------------------------------ */
   function initPreloader(onFinish) {
     var el = document.getElementById("foh-preloader");
     var pctEl = document.getElementById("foh-pre-pct");
     var fillEl = document.getElementById("foh-pre-fill");
+    var statusTextEl = document.getElementById("foh-pre-status-text");
     var reducedMotion =
       window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -6645,38 +6778,102 @@ window.FO_WP_MEDIA = {
       document.body.classList.contains("elementor-editor-active") ||
       window.location.search.indexOf("elementor-preview=") !== -1;
 
-    if (!el || reducedMotion || isEditor) {
+    if (!el || isEditor) {
       if (el) el.classList.add("is-skipped");
       if (typeof onFinish === "function") onFinish();
       return;
     }
 
-    var start = null;
-    var duration = 560;
-    var completed = false;
+    if (reducedMotion) {
+      el.classList.add("is-exiting", "is-done");
+      if (typeof onFinish === "function") onFinish();
+      window.setTimeout(function () {
+        el.classList.add("is-skipped");
+      }, 240);
+      return;
+    }
 
-    function done() {
-      if (completed) return;
-      completed = true;
+    var startTime = null;
+    var minDuration = 620;
+    var exiting = false;
+    var resourcesReady = false;
+    var heroFinished = false;
+    var heroImg = document.querySelector(".foh-hero-backdrop img");
+
+    function markReady() {
+      if (document.readyState === "complete" || heroFinished) {
+        resourcesReady = true;
+      }
+    }
+
+    if (heroImg) {
+      if (heroImg.complete) {
+        heroFinished = true;
+      } else {
+        heroImg.addEventListener("load", function () { heroFinished = true; markReady(); });
+        heroImg.addEventListener("error", function () { heroFinished = true; markReady(); });
+      }
+    } else {
+      heroFinished = true;
+    }
+
+    if (document.fonts && typeof document.fonts.ready === "object" && typeof document.fonts.ready.then === "function") {
+      document.fonts.ready.then(function () { markReady(); });
+    }
+    window.addEventListener("load", function () {
+      heroFinished = true;
+      resourcesReady = true;
+    });
+    window.setTimeout(function () {
+      resourcesReady = true;
+    }, 900);
+
+    function beginExit() {
+      if (exiting) return;
+      exiting = true;
       if (pctEl) pctEl.textContent = "100%";
       if (fillEl) fillEl.style.width = "100%";
-      el.classList.add("is-done");
-      if (typeof onFinish === "function") onFinish();
+      el.classList.add("is-ready");
+      if (statusTextEl && statusTextEl.getAttribute("data-ready-text")) {
+        statusTextEl.textContent = statusTextEl.getAttribute("data-ready-text");
+      }
+
+      window.setTimeout(function () {
+        el.classList.add("is-exiting");
+        window.setTimeout(function () {
+          el.classList.add("is-done");
+          if (typeof onFinish === "function") {
+            window.setTimeout(onFinish, 160);
+          }
+          window.setTimeout(function () {
+            el.classList.add("is-skipped");
+          }, 920);
+        }, 210);
+      }, 110);
     }
 
     function step(ts) {
-      if (start === null) start = ts;
-      var p = Math.min((ts - start) / duration, 1);
+      if (exiting) return;
+      if (startTime === null) startTime = ts;
+      var elapsed = ts - startTime;
+      var p = Math.min(elapsed / minDuration, 1);
       var eased = 1 - Math.pow(1 - p, 2);
-      var val = Math.round(eased * 100);
+      var val = resourcesReady
+        ? Math.round(eased * 100)
+        : Math.min(88, Math.round(eased * 88));
+
       if (pctEl) pctEl.textContent = val + "%";
       if (fillEl) fillEl.style.width = val + "%";
-      if (p < 1) window.requestAnimationFrame(step);
-      else window.setTimeout(done, 80);
+
+      if (resourcesReady && p >= 1) {
+        beginExit();
+      } else {
+        window.requestAnimationFrame(step);
+      }
     }
 
     window.requestAnimationFrame(step);
-    window.setTimeout(done, 1300);
+    window.setTimeout(beginExit, 2400);
   }
 
   /* ------------------------------------------------------------------------

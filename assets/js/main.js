@@ -393,12 +393,13 @@
   }
 
   /* ------------------------------------------------------------------------
-     1. Preloader Curtain & Initial Hero Kinetic Entrance
+     1. Architectural 4-Curtain Preloader & Two-Stage Resource-Synced Exit
      ------------------------------------------------------------------------ */
   function initPreloader(onFinish) {
     var el = document.getElementById("foh-preloader");
     var pctEl = document.getElementById("foh-pre-pct");
     var fillEl = document.getElementById("foh-pre-fill");
+    var statusTextEl = document.getElementById("foh-pre-status-text");
     var reducedMotion =
       window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -406,38 +407,102 @@
       document.body.classList.contains("elementor-editor-active") ||
       window.location.search.indexOf("elementor-preview=") !== -1;
 
-    if (!el || reducedMotion || isEditor) {
+    if (!el || isEditor) {
       if (el) el.classList.add("is-skipped");
       if (typeof onFinish === "function") onFinish();
       return;
     }
 
-    var start = null;
-    var duration = 560;
-    var completed = false;
+    if (reducedMotion) {
+      el.classList.add("is-exiting", "is-done");
+      if (typeof onFinish === "function") onFinish();
+      window.setTimeout(function () {
+        el.classList.add("is-skipped");
+      }, 240);
+      return;
+    }
 
-    function done() {
-      if (completed) return;
-      completed = true;
+    var startTime = null;
+    var minDuration = 620;
+    var exiting = false;
+    var resourcesReady = false;
+    var heroFinished = false;
+    var heroImg = document.querySelector(".foh-hero-backdrop img");
+
+    function markReady() {
+      if (document.readyState === "complete" || heroFinished) {
+        resourcesReady = true;
+      }
+    }
+
+    if (heroImg) {
+      if (heroImg.complete) {
+        heroFinished = true;
+      } else {
+        heroImg.addEventListener("load", function () { heroFinished = true; markReady(); });
+        heroImg.addEventListener("error", function () { heroFinished = true; markReady(); });
+      }
+    } else {
+      heroFinished = true;
+    }
+
+    if (document.fonts && typeof document.fonts.ready === "object" && typeof document.fonts.ready.then === "function") {
+      document.fonts.ready.then(function () { markReady(); });
+    }
+    window.addEventListener("load", function () {
+      heroFinished = true;
+      resourcesReady = true;
+    });
+    window.setTimeout(function () {
+      resourcesReady = true;
+    }, 900);
+
+    function beginExit() {
+      if (exiting) return;
+      exiting = true;
       if (pctEl) pctEl.textContent = "100%";
       if (fillEl) fillEl.style.width = "100%";
-      el.classList.add("is-done");
-      if (typeof onFinish === "function") onFinish();
+      el.classList.add("is-ready");
+      if (statusTextEl && statusTextEl.getAttribute("data-ready-text")) {
+        statusTextEl.textContent = statusTextEl.getAttribute("data-ready-text");
+      }
+
+      window.setTimeout(function () {
+        el.classList.add("is-exiting");
+        window.setTimeout(function () {
+          el.classList.add("is-done");
+          if (typeof onFinish === "function") {
+            window.setTimeout(onFinish, 160);
+          }
+          window.setTimeout(function () {
+            el.classList.add("is-skipped");
+          }, 920);
+        }, 210);
+      }, 110);
     }
 
     function step(ts) {
-      if (start === null) start = ts;
-      var p = Math.min((ts - start) / duration, 1);
+      if (exiting) return;
+      if (startTime === null) startTime = ts;
+      var elapsed = ts - startTime;
+      var p = Math.min(elapsed / minDuration, 1);
       var eased = 1 - Math.pow(1 - p, 2);
-      var val = Math.round(eased * 100);
+      var val = resourcesReady
+        ? Math.round(eased * 100)
+        : Math.min(88, Math.round(eased * 88));
+
       if (pctEl) pctEl.textContent = val + "%";
       if (fillEl) fillEl.style.width = val + "%";
-      if (p < 1) window.requestAnimationFrame(step);
-      else window.setTimeout(done, 80);
+
+      if (resourcesReady && p >= 1) {
+        beginExit();
+      } else {
+        window.requestAnimationFrame(step);
+      }
     }
 
     window.requestAnimationFrame(step);
-    window.setTimeout(done, 1300);
+    window.setTimeout(beginExit, 2400);
   }
 
   /* ------------------------------------------------------------------------
