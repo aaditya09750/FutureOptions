@@ -393,13 +393,21 @@
   }
 
   /* ------------------------------------------------------------------------
-     1. Luminous Swiss Preloader & Resource-Synced Exit
+     1. Split-Aperture Executive Preloader & SVG Calibration Dial
      ------------------------------------------------------------------------ */
   function initPreloader(onFinish) {
     var el = document.getElementById("foh-preloader");
     var pctEl = document.getElementById("foh-pre-pct");
-    var fillEl = document.getElementById("foh-pre-fill");
+    var arcEl = document.getElementById("foh-pre-arc");
+    var dialLabelEl = document.getElementById("foh-pre-dial-label");
     var statusTextEl = document.getElementById("foh-pre-status-text");
+    var circumference = 515.22;
+    var stages = [
+      "01 / EXECUTIVE SEARCH",
+      "02 / HR OUTSOURCING & EOR",
+      "03 / SMART GOAL TRACKER",
+      "04 / ADVISORY SUITE READY"
+    ];
     var reducedMotion =
       window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -423,11 +431,25 @@
     }
 
     var startTime = null;
-    var minDuration = 600;
+    var minDuration = 780;
     var exiting = false;
     var resourcesReady = false;
     var heroFinished = false;
     var heroImg = document.querySelector(".foh-hero-backdrop img");
+
+    function setProgressVisual(val) {
+      if (pctEl) pctEl.textContent = val + "%";
+      if (arcEl) {
+        arcEl.style.strokeDashoffset = (circumference * (1 - val / 100)).toFixed(2);
+      }
+      if (statusTextEl) {
+        var stageIdx = val < 30 ? 0 : val < 62 ? 1 : val < 92 ? 2 : 3;
+        statusTextEl.textContent = stages[stageIdx];
+      }
+      if (dialLabelEl) {
+        dialLabelEl.textContent = val >= 100 ? "READY" : "CALIBRATING";
+      }
+    }
 
     function markReady() {
       if (document.readyState === "complete" || heroFinished) {
@@ -455,29 +477,26 @@
     });
     window.setTimeout(function () {
       resourcesReady = true;
-    }, 880);
+    }, 960);
 
     function beginExit() {
       if (exiting) return;
       exiting = true;
-      if (pctEl) pctEl.textContent = "100%";
-      if (fillEl) fillEl.style.transform = "scaleX(1)";
-      if (statusTextEl && statusTextEl.getAttribute("data-ready-text")) {
-        statusTextEl.textContent = statusTextEl.getAttribute("data-ready-text");
-      }
+      setProgressVisual(100);
+      el.classList.add("is-ready");
 
       window.setTimeout(function () {
         el.classList.add("is-exiting");
         window.setTimeout(function () {
           el.classList.add("is-done");
           if (typeof onFinish === "function") {
-            window.setTimeout(onFinish, 150);
+            window.setTimeout(onFinish, 160);
           }
           window.setTimeout(function () {
             el.classList.add("is-skipped");
-          }, 820);
-        }, 190);
-      }, 90);
+          }, 840);
+        }, 180);
+      }, 110);
     }
 
     function step(ts) {
@@ -490,8 +509,7 @@
         ? Math.round(eased * 100)
         : Math.min(88, Math.round(eased * 88));
 
-      if (pctEl) pctEl.textContent = val + "%";
-      if (fillEl) fillEl.style.transform = "scaleX(" + (val / 100).toFixed(3) + ")";
+      setProgressVisual(val);
 
       if (resourcesReady && p >= 1) {
         beginExit();
