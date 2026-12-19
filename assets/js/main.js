@@ -315,7 +315,7 @@
   }
 
   function smoothScrollToTarget(target, offset) {
-    if (!target) return;
+    if (target === null || target === undefined) return;
     if (window.__fohLenis && typeof window.__fohLenis.scrollTo === "function") {
       window.__fohLenis.scrollTo(target, { offset: offset != null ? offset : -86, duration: 1.05 });
     } else if (typeof target === "number") {
@@ -424,6 +424,7 @@
         dropdown.classList.add("is-open");
         trigger.setAttribute("aria-expanded", "true");
         alignCaret();
+        window.requestAnimationFrame(alignCaret);
       }
 
       function scheduleOpen() {
@@ -1226,7 +1227,13 @@
     updateOnScroll();
 
     if (backTopBtn) {
-      backTopBtn.addEventListener("click", function () { smoothScrollToTarget(0, 0); });
+      backTopBtn.addEventListener("click", function () {
+        if (window.__fohLenis && typeof window.__fohLenis.scrollTo === "function") {
+          window.__fohLenis.scrollTo(0, { duration: 1.15 });
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
     }
 
     document.querySelectorAll("a[href^='#']").forEach(function (anchor) {

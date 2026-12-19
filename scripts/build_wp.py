@@ -23,6 +23,7 @@ window.FO_PRIVACY_URL = window.FO_PRIVACY_URL || "";
 window.FO_COOKIES_URL = window.FO_COOKIES_URL || "";
 window.FO_WP_MEDIA = {
   "assets/logo.png": "https://futureoptions.org/wp-content/uploads/2026/11/logo.png",
+  "assets/logo-white.png": "https://futureoptions.org/wp-content/uploads/2026/12/logo-white.png",
   "assets/images/hero-boardroom.jpg": "https://futureoptions.org/wp-content/uploads/2026/12/hero-boardroom.jpg",
   "assets/images/hero-consulting.jpg": "https://futureoptions.org/wp-content/uploads/2026/12/hero-consulting.jpg",
   "assets/images/hero (1).jpg": "https://futureoptions.org/wp-content/uploads/2026/12/hero-1.jpg",
