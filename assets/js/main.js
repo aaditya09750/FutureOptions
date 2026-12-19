@@ -11,9 +11,9 @@
         "Executive Search & Board Placements across East Africa",
         "Targeted Headhunting for specialist technical & commercial roles",
         "High-volume Bulk Recruitment with structured assessment centres",
-        "Psychometric Testing, reference checks & candidate shortlisting"
+        "Psychometric Testing, reference checks & candidate shortlisting",
       ],
-      meta: "ISO 9001:2015 certified selection methodology · 5,000+ placements since 2006."
+      meta: "ISO 9001:2015 certified selection methodology · 5,000+ placements since 2006.",
     },
     outsourcing: {
       kicker: "02 / Practice Area",
@@ -24,9 +24,9 @@
         "Employer-of-Record (EOR) onboarding, contracts & HR administration",
         "Monthly Payroll Management with statutory returns (PAYE, NSSF, LST)",
         "Staff Benefits, medical cover coordination & leave tracking",
-        "Labour law compliance audits & separation management"
+        "Labour law compliance audits & separation management",
       ],
-      meta: "Zero statutory surprises · Full confidentiality and monthly audit trails."
+      meta: "Zero statutory surprises · Full confidentiality and monthly audit trails.",
     },
     training: {
       kicker: "03 / Practice Area",
@@ -37,9 +37,9 @@
         "Customised Corporate Training aligned to Training Needs Analysis (TNA)",
         "Open Programmes scheduled across the 2026-2027 Kampala calendar",
         "One-on-one Executive Coaching for senior managers and team leads",
-        "Post-workshop workplace application toolkits"
+        "Post-workshop workplace application toolkits",
       ],
-      meta: "200+ training programmes delivered · Kampala Venue: 13th Floor, DTB Center."
+      meta: "200+ training programmes delivered · Kampala Venue: 13th Floor, DTB Center.",
     },
     performance: {
       kicker: "04 / Practice Area",
@@ -50,9 +50,9 @@
         "Cascaded Goal Setting & structured appraisal frameworks",
         "Scientific Job Evaluation & internal grade structuring",
         "Annual Salary Surveys & East African market benchmarking",
-        "Bonus, incentive & commission scheme design"
+        "Bonus, incentive & commission scheme design",
       ],
-      meta: "Built to pair directly with our SMART Tracker performance platform."
+      meta: "Built to pair directly with our SMART Tracker performance platform.",
     },
     od: {
       kicker: "05 / Practice Area",
@@ -63,9 +63,9 @@
         "Organisation Structure Design & span-of-control optimisation",
         "Comprehensive HR Policy & Employee Handbook development",
         "Structured Change Management & post-restructuring alignment",
-        "Workload analysis & role clarity profiling"
+        "Workload analysis & role clarity profiling",
       ],
-      meta: "Tailored for NGOs, banks, parastatals, telecoms & growth enterprises."
+      meta: "Tailored for NGOs, banks, parastatals, telecoms & growth enterprises.",
     },
     diagnostics: {
       kicker: "06 / Practice Area",
@@ -76,9 +76,9 @@
         "Multi-rater 360-Degree Leadership Feedback & debriefs",
         "Anonymous Staff Engagement Surveys with action roadmaps",
         "Rapid Pulse Surveys during transformation or rapid growth",
-        "Department-level culture & retention risk reporting"
+        "Department-level culture & retention risk reporting",
       ],
-      meta: "Confidential benchmarking and practical manager action plans."
+      meta: "Confidential benchmarking and practical manager action plans.",
     },
     strategy: {
       kicker: "07 / Practice Area",
@@ -89,9 +89,9 @@
         "3- to 5-Year Institutional Strategic Plans & Balanced Scorecards",
         "Independent Mid-Term & End-Term Strategic Reviews",
         "Commercial growth & market-entry Business Strategy",
-        "Executive retreat facilitation & governance alignment"
+        "Executive retreat facilitation & governance alignment",
       ],
-      meta: "Led by senior Kampala management consultants serving East Africa."
+      meta: "Led by senior Kampala management consultants serving East Africa.",
     },
     "smart-tracker": {
       kicker: "NEW Platform · Corporate Performance System",
@@ -102,9 +102,9 @@
         "Top-down Goal Cascading from board strategy to individual KPIs",
         "Automated check-in cycles, mid-year & annual performance appraisals",
         "Real-time departmental completion dashboards for HR & leadership",
-        "Objective audit trail linking appraisals to reward & coaching needs"
+        "Objective audit trail linking appraisals to reward & coaching needs",
       ],
-      meta: "Available for live walkthroughs with your HR & executive leadership team."
+      meta: "Available for live walkthroughs with your HR & executive leadership team.",
     },
     "training-sessions": {
       kicker: "2026 - 2027 Open Programmes & Workshops",
@@ -115,9 +115,9 @@
         "Open Calendar Masterclasses at 13th Floor, DTB Center, Kampala",
         "Sales & Business Development, Leadership & Management cohorts",
         "Customised in-house workshops shaped around Training Needs Analysis (TNA)",
-        "Practical templates, peer exercises & post-session workplace application"
+        "Practical templates, peer exercises & post-session workplace application",
       ],
-      meta: "200+ training programmes delivered across Uganda & East Africa."
+      meta: "200+ training programmes delivered across Uganda & East Africa.",
     },
     "smart-goal-setter": {
       kicker: "AI-Enabled Performance Management Tool",
@@ -128,9 +128,9 @@
         "Translates high-level institutional strategy into clear departmental objectives",
         "Guides managers and staff to draft Specific, Measurable, Achievable, Relevant, and Time-bound goals",
         "Eliminates ambiguity so every role has transparent accountability metrics",
-        "Integrates smoothly into quarterly reviews and annual performance appraisals"
+        "Integrates smoothly into quarterly reviews and annual performance appraisals",
       ],
-      meta: "Available for organisational deployment across Uganda & East Africa."
+      meta: "Available for organisational deployment across Uganda & East Africa.",
     },
     "executive-search": {
       kicker: "Talent & Operations · Service Overview",
@@ -141,9 +141,9 @@
         "Direct market mapping & discreet executive headhunting",
         "Structured competency-based panel interviews",
         "Thorough background, reference & qualification verification",
-        "Dedicated shortlist presentation & placement onboarding support"
+        "Dedicated shortlist presentation & placement onboarding support",
       ],
-      meta: "ISO 9001:2015 certified recruitment process · 5,000+ placements since 2006."
+      meta: "ISO 9001:2015 certified recruitment process · 5,000+ placements since 2006.",
     },
     "psychometric-tests": {
       kicker: "Talent & Operations · Service Overview",
@@ -154,9 +154,9 @@
         "Verbal, numerical & abstract reasoning assessments",
         "Work-style & leadership personality profiling",
         "Remote proctored testing with fast candidate turnaround",
-        "Structured scorecards for shortlisting & interview probing"
+        "Structured scorecards for shortlisting & interview probing",
       ],
-      meta: "Validated international testing batteries tailored for East African roles."
+      meta: "Validated international testing batteries tailored for East African roles.",
     },
     "policy-development": {
       kicker: "Organisation & Culture · Service Overview",
@@ -167,9 +167,9 @@
         "Comprehensive HR Policy & Procedures Manuals",
         "Staff Handbooks, Code of Conduct & safeguarding frameworks",
         "Disciplinary, grievance & performance management SOPs",
-        "Statutory labour compliance alignment & board-ready policy documentation"
+        "Statutory labour compliance alignment & board-ready policy documentation",
       ],
-      meta: "Practical, enforceable policies tailored to NGOs, parastatals, and corporates."
+      meta: "Practical, enforceable policies tailored to NGOs, parastatals, and corporates.",
     },
     "workload-audit": {
       kicker: "Organisation & Culture · Service Overview",
@@ -180,9 +180,9 @@
         "Role-by-role task volume & time-utilisation analysis",
         "Departmental FTE sizing & span-of-control recommendations",
         "Identification of role overlaps, capacity gaps & workflow bottlenecks",
-        "Actionable staffing transition & cost-optimisation roadmap"
+        "Actionable staffing transition & cost-optimisation roadmap",
       ],
-      meta: "Supports sustainable restructuring, expansion, and donor compliance reviews."
+      meta: "Supports sustainable restructuring, expansion, and donor compliance reviews.",
     },
     "leadership-experience": {
       kicker: "Organisation & Culture · Service Overview",
@@ -193,9 +193,9 @@
         "Multi-rater 360-Degree Leadership Feedback & executive debriefs",
         "Confidential Staff Engagement & workplace climate surveys",
         "Pulse surveys during change & growth phases",
-        "Targeted leadership coaching & culture action plans"
+        "Targeted leadership coaching & culture action plans",
       ],
-      meta: "Actionable insight dashboards for boards, CEOs, and HR directors."
+      meta: "Actionable insight dashboards for boards, CEOs, and HR directors.",
     },
     "salary-surveys": {
       kicker: "Strategy & Performance · Service Overview",
@@ -206,10 +206,10 @@
         "Sector-specific salary benchmarking & pay percentiles",
         "Allowances, medical, pension & non-cash benefits analysis",
         "Alignment with job evaluation grades & internal equity ratios",
-        "Custom compensation reports for NGOs, financial services & corporates"
+        "Custom compensation reports for NGOs, financial services & corporates",
       ],
-      meta: "Reliable local market reward intelligence supporting budget & retention decisions."
-    }
+      meta: "Reliable local market reward intelligence supporting budget & retention decisions.",
+    },
   };
 
   var JOB_OPENINGS = {
@@ -218,49 +218,53 @@
       org: "Hands for an African Child",
       location: "Bukomero, Kiboga",
       deadline: "31 December 2026",
-      summary: "Lead academic operations, teacher supervision, and pupil safeguarding at Hands for an African Child primary school in Bukomero, Kiboga.",
+      summary:
+        "Lead academic operations, teacher supervision, and pupil safeguarding at Hands for an African Child primary school in Bukomero, Kiboga.",
       highlights: [
         "Full-time school leadership role based in Bukomero, Kiboga",
         "Curriculum delivery oversight, staff mentoring & parent engagement",
-        "Applications reviewed on a rolling basis ahead of 31 Dec 2026"
-      ]
+        "Applications reviewed on a rolling basis ahead of 31 Dec 2026",
+      ],
     },
     "sales-representative": {
       title: "Sales Representative",
       org: "Future Options Consulting Ltd",
       location: "Kampala",
       deadline: "18 December 2026",
-      summary: "Drive new client acquisition, manage structured commercial pipelines, and expand corporate accounts across Kampala.",
+      summary:
+        "Drive new client acquisition, manage structured commercial pipelines, and expand corporate accounts across Kampala.",
       highlights: [
         "Lead prospecting, client meetings & commercial proposal follow-up",
         "Collaborate with recruitment and training practice leads",
-        "Submit CV & cover note on or before 18 Dec 2026"
-      ]
+        "Submit CV & cover note on or before 18 Dec 2026",
+      ],
     },
     "medical-sales-representative": {
       title: "Medical Sales Representative",
       org: "Future Options Consulting Ltd",
       location: "Kampala",
       deadline: "18 December 2026",
-      summary: "Represent healthcare products and build strong relationships with hospitals, clinics, pharmacies, and medical specialists in Kampala.",
+      summary:
+        "Represent healthcare products and build strong relationships with hospitals, clinics, pharmacies, and medical specialists in Kampala.",
       highlights: [
         "Territory account coverage across health facilities in Uganda",
         "Product detailing, clinical stakeholder engagement & order follow-through",
-        "Application deadline: 18 Dec 2026"
-      ]
+        "Application deadline: 18 Dec 2026",
+      ],
     },
     "cto-enterprise-solutions": {
       title: "Chief Technology and Enterprise Solutions Officer",
       org: "Future Options Consulting Ltd",
       location: "Kampala",
       deadline: "18 December 2026",
-      summary: "Executive technology leadership role overseeing enterprise architecture, digital platforms, and scalable client solution delivery.",
+      summary:
+        "Executive technology leadership role overseeing enterprise architecture, digital platforms, and scalable client solution delivery.",
       highlights: [
         "Lead engineering governance, enterprise systems & product strategy",
         "Partner with executive leadership on digital transformation initiatives",
-        "Application deadline: 18 Dec 2026"
-      ]
-    }
+        "Application deadline: 18 Dec 2026",
+      ],
+    },
   };
 
   var RESOURCE_ARTICLES = {
@@ -268,37 +272,40 @@
       date: "October 1, 2026",
       category: "Human Resource",
       title: "Six Ways Leaders Shape Organisational Culture",
-      summary: "Organisational culture is shaped every day by what senior leaders model, communicate, tolerate, decide, enable, and reward—captured in the L-E-A-D-E-R framework.",
+      summary:
+        "Organisational culture is shaped every day by what senior leaders model, communicate, tolerate, decide, enable, and reward—captured in the L-E-A-D-E-R framework.",
       points: [
         "L — Leadership: Setting the visible behavioural example leaders follow",
         "E — Expression: How leadership communicates expectations and invites open dialogue",
         "A — Acceptance: The everyday standards and behaviours leaders endorse or overlook",
-        "D — Decisions, Enablers & Rewards: Resource choices, tools, and recognition systems that reinforce strategy"
-      ]
+        "D — Decisions, Enablers & Rewards: Resource choices, tools, and recognition systems that reinforce strategy",
+      ],
     },
     "ai-readiness": {
       date: "May 22, 2026",
       category: "Human Resource",
       title: "How AI-ready are you? Or just AI-curious?",
-      summary: "Moving beyond ad-hoc prompting requires assessing maturity across four organisational dimensions through Future Options' AI Readiness Matrix.",
+      summary:
+        "Moving beyond ad-hoc prompting requires assessing maturity across four organisational dimensions through Future Options' AI Readiness Matrix.",
       points: [
         "Stages: Explore -> Experiment -> Adopt -> Transform across the enterprise",
         "Strategy & Governance: Moving from informal curiosity to shared AI guardrails and policy",
         "People & Skills: Building AI literacy and capability through structured corporate training",
-        "Process & Data: Embedding reliable workflows and clean data foundations"
-      ]
+        "Process & Data: Embedding reliable workflows and clean data foundations",
+      ],
     },
     "esg-hrm": {
       date: "April 20, 2026",
       category: "Human Resource",
       title: "ESG in Human Resource Management",
-      summary: "Human Resources sits at the centre of credible ESG execution—turning Environmental, Social, and Governance commitments into measurable workplace practice.",
+      summary:
+        "Human Resources sits at the centre of credible ESG execution—turning Environmental, Social, and Governance commitments into measurable workplace practice.",
       points: [
         "Environmental (E): Sustainable workplace policies, green commuting, and hybrid efficiency",
         "Social (S): Fair remuneration, occupational health & safety (ISO 45001), inclusion, and learning",
-        "Governance (G): Ethical compliance, transparent appraisal, and board-level people metrics"
-      ]
-    }
+        "Governance (G): Ethical compliance, transparent appraisal, and board-level people metrics",
+      ],
+    },
   };
 
   var MASTERCLASS_DETAILS = {
@@ -311,9 +318,9 @@
         "Date & Venue: 19 February 2027 (1-Day Intensive) · 13th Floor, DTB Center, Kampala",
         "Investment: UGX 500,000 per participant (includes materials, worksheets & certificate)",
         "Modules: Account Qualification, Value Proposition Framing, Pipeline Discipline & Objection Handling",
-        "Practical boardroom role-plays tailored for Ugandan banking, telecom, health & B2B sectors"
+        "Practical boardroom role-plays tailored for Ugandan banking, telecom, health & B2B sectors",
       ],
-      externalUrl: "https://future-options-websites-site1html.vercel.app"
+      externalUrl: "https://future-options-websites-site1html.vercel.app",
     },
     "ai-workplace": {
       kicker: "02 / Digital & AI · 26 Feb 2027",
@@ -324,8 +331,8 @@
         "Date & Venue: 26 February 2027 (1-Day Intensive · In-Person) · Kampala",
         "Investment: UGX 500,000 per participant (laptop lab exercises & prompt handbook included)",
         "Modules: Structured Prompting Frameworks, Confidentiality Guardrails & Data Privacy Habits",
-        "Built specifically for HR, Finance, Operations, Program & Corporate Affairs professionals"
-      ]
+        "Built specifically for HR, Finance, Operations, Program & Corporate Affairs professionals",
+      ],
     },
     "management-supervisory": {
       kicker: "03 / Leadership · 19 Mar 2027",
@@ -336,8 +343,8 @@
         "Date & Venue: 19 March 2027 (1-Day Intensive · In-Person) · Kampala",
         "Investment: UGX 500,000 per participant (supervisor playbook & appraisal scripts included)",
         "Modules: Accountability Delegation, Difficult Conversations, Coaching & Probation Reviews",
-        "Pairs seamlessly with Future Options SMART Goal Tracker methodology"
-      ]
+        "Pairs seamlessly with Future Options SMART Goal Tracker methodology",
+      ],
     },
     "effective-communication": {
       kicker: "04 / Communication · 26 Mar 2027",
@@ -348,9 +355,9 @@
         "Date & Venue: 26 March 2027 (1-Day Intensive · In-Person) · Kampala",
         "Investment: UGX 450,000 per participant (writing clinic & presentation toolkit included)",
         "Modules: Executive Pyramid Principle, Concise Emailing, Active Listening & Stakeholder Buy-In",
-        "Practical communication simulations reviewed live by senior Kampala facilitators"
-      ]
-    }
+        "Practical communication simulations reviewed live by senior Kampala facilitators",
+      ],
+    },
   };
 
   function resolveMediaUrl(rawPath) {
@@ -363,13 +370,21 @@
     if (window.FO_CONSULT_URL && String(window.FO_CONSULT_URL).trim()) {
       return window.FO_CONSULT_URL.trim();
     }
-    return "mailto:info@futureoptions.org?subject=" + encodeURIComponent(subject || "Consultation Request - Future Options Consulting Ltd.");
+    return (
+      "mailto:info@futureoptions.org?subject=" +
+      encodeURIComponent(
+        subject || "Consultation Request - Future Options Consulting Ltd.",
+      )
+    );
   }
 
   function smoothScrollToTarget(target, offset) {
     if (target === null || target === undefined) return;
     if (window.__fohLenis && typeof window.__fohLenis.scrollTo === "function") {
-      window.__fohLenis.scrollTo(target, { offset: offset != null ? offset : -86, duration: 1.05 });
+      window.__fohLenis.scrollTo(target, {
+        offset: offset != null ? offset : -86,
+        duration: 1.05,
+      });
     } else if (typeof target === "number") {
       window.scrollTo({ top: target, behavior: "smooth" });
     } else if (typeof target.scrollIntoView === "function") {
@@ -384,8 +399,11 @@
     var el = document.getElementById("foh-preloader");
     var pctEl = document.getElementById("foh-pre-pct");
     var fillEl = document.getElementById("foh-pre-fill");
-    var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var isEditor = document.body.classList.contains("elementor-editor-active") ||
+    var reducedMotion =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var isEditor =
+      document.body.classList.contains("elementor-editor-active") ||
       window.location.search.indexOf("elementor-preview=") !== -1;
 
     if (!el || reducedMotion || isEditor) {
@@ -427,9 +445,28 @@
      ------------------------------------------------------------------------ */
   function initNavPopovers() {
     var configs = [
-      { dropdownId: "foh-what-dropdown", triggerId: "foh-mega-trigger", menuId: "foh-mega-menu", caretId: "foh-mega-caret", minWidth: 992 },
-      { dropdownId: "foh-hotjobs-dropdown", triggerId: "foh-hotjobs-trigger", menuId: "foh-hotjobs-menu", caretId: "foh-hotjobs-caret", minWidth: 992, linkPassThrough: true },
-      { dropdownId: "foh-products-dropdown", triggerId: "foh-products-trigger", menuId: "foh-products-menu", caretId: "foh-products-caret", minWidth: 1200 }
+      {
+        dropdownId: "foh-what-dropdown",
+        triggerId: "foh-mega-trigger",
+        menuId: "foh-mega-menu",
+        caretId: "foh-mega-caret",
+        minWidth: 992,
+      },
+      {
+        dropdownId: "foh-hotjobs-dropdown",
+        triggerId: "foh-hotjobs-trigger",
+        menuId: "foh-hotjobs-menu",
+        caretId: "foh-hotjobs-caret",
+        minWidth: 992,
+        linkPassThrough: true,
+      },
+      {
+        dropdownId: "foh-products-dropdown",
+        triggerId: "foh-products-trigger",
+        menuId: "foh-products-menu",
+        caretId: "foh-products-caret",
+        minWidth: 1200,
+      },
     ];
 
     var controllers = [];
@@ -461,8 +498,14 @@
       }
 
       function closeMenu() {
-        if (openTimer) { clearTimeout(openTimer); openTimer = null; }
-        if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+        if (openTimer) {
+          clearTimeout(openTimer);
+          openTimer = null;
+        }
+        if (closeTimer) {
+          clearTimeout(closeTimer);
+          closeTimer = null;
+        }
         menu.setAttribute("hidden", "");
         dropdown.classList.remove("is-open");
         trigger.setAttribute("aria-expanded", "false");
@@ -471,7 +514,10 @@
       function openMenu() {
         if (window.innerWidth < cfg.minWidth) return;
         closeOthers(ctrl);
-        if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+        if (closeTimer) {
+          clearTimeout(closeTimer);
+          closeTimer = null;
+        }
         menu.removeAttribute("hidden");
         dropdown.classList.add("is-open");
         trigger.setAttribute("aria-expanded", "true");
@@ -480,26 +526,42 @@
       }
 
       function scheduleOpen() {
-        if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+        if (closeTimer) {
+          clearTimeout(closeTimer);
+          closeTimer = null;
+        }
         if (!menu.hasAttribute("hidden")) return;
         if (openTimer) clearTimeout(openTimer);
         openTimer = setTimeout(openMenu, 160);
       }
 
       function scheduleClose() {
-        if (openTimer) { clearTimeout(openTimer); openTimer = null; }
+        if (openTimer) {
+          clearTimeout(openTimer);
+          openTimer = null;
+        }
         if (closeTimer) clearTimeout(closeTimer);
         closeTimer = setTimeout(closeMenu, 140);
       }
 
-      var ctrl = { dropdown: dropdown, trigger: trigger, menu: menu, minWidth: cfg.minWidth, close: closeMenu, align: alignCaret };
+      var ctrl = {
+        dropdown: dropdown,
+        trigger: trigger,
+        menu: menu,
+        minWidth: cfg.minWidth,
+        close: closeMenu,
+        align: alignCaret,
+      };
       controllers.push(ctrl);
 
       dropdown.addEventListener("mouseenter", scheduleOpen);
       dropdown.addEventListener("mouseleave", scheduleClose);
 
       trigger.addEventListener("click", function (e) {
-        if (cfg.linkPassThrough) { closeMenu(); return; }
+        if (cfg.linkPassThrough) {
+          closeMenu();
+          return;
+        }
         e.preventDefault();
         if (menu.hasAttribute("hidden")) openMenu();
         else closeMenu();
@@ -514,7 +576,10 @@
 
     document.addEventListener("click", function (e) {
       controllers.forEach(function (ctrl) {
-        if (!ctrl.menu.hasAttribute("hidden") && !ctrl.dropdown.contains(e.target)) {
+        if (
+          !ctrl.menu.hasAttribute("hidden") &&
+          !ctrl.dropdown.contains(e.target)
+        ) {
           ctrl.close();
         }
       });
@@ -584,37 +649,55 @@
       else openMenu();
     });
 
-    if (closeBtn) closeBtn.addEventListener("click", function () { closeMenu(true); });
-    if (backdrop) backdrop.addEventListener("click", function () { closeMenu(false); });
+    if (closeBtn)
+      closeBtn.addEventListener("click", function () {
+        closeMenu(true);
+      });
+    if (backdrop)
+      backdrop.addEventListener("click", function () {
+        closeMenu(false);
+      });
 
-    menu.querySelectorAll(".foh-mob-acc-btn[aria-controls]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var panelId = btn.getAttribute("aria-controls");
-        var panel = document.getElementById(panelId);
-        if (!panel) return;
-        var isOpen = btn.getAttribute("aria-expanded") === "true";
+    menu
+      .querySelectorAll(".foh-mob-acc-btn[aria-controls]")
+      .forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var panelId = btn.getAttribute("aria-controls");
+          var panel = document.getElementById(panelId);
+          if (!panel) return;
+          var isOpen = btn.getAttribute("aria-expanded") === "true";
 
-        menu.querySelectorAll(".foh-mob-acc-btn[aria-controls]").forEach(function (other) {
-          if (other !== btn) {
-            other.setAttribute("aria-expanded", "false");
-            var otherPanel = document.getElementById(other.getAttribute("aria-controls"));
-            if (otherPanel) otherPanel.setAttribute("hidden", "");
+          menu
+            .querySelectorAll(".foh-mob-acc-btn[aria-controls]")
+            .forEach(function (other) {
+              if (other !== btn) {
+                other.setAttribute("aria-expanded", "false");
+                var otherPanel = document.getElementById(
+                  other.getAttribute("aria-controls"),
+                );
+                if (otherPanel) otherPanel.setAttribute("hidden", "");
+              }
+            });
+
+          if (isOpen) {
+            btn.setAttribute("aria-expanded", "false");
+            panel.setAttribute("hidden", "");
+          } else {
+            btn.setAttribute("aria-expanded", "true");
+            panel.removeAttribute("hidden");
           }
         });
-
-        if (isOpen) {
-          btn.setAttribute("aria-expanded", "false");
-          panel.setAttribute("hidden", "");
-        } else {
-          btn.setAttribute("aria-expanded", "true");
-          panel.removeAttribute("hidden");
-        }
       });
-    });
 
-    menu.querySelectorAll("a, .foh-mob-sub-link, [data-upload-cv-trigger], [data-consult-trigger]").forEach(function (el) {
-      el.addEventListener("click", function () { closeMenu(false); });
-    });
+    menu
+      .querySelectorAll(
+        "a, .foh-mob-sub-link, [data-upload-cv-trigger], [data-consult-trigger]",
+      )
+      .forEach(function (el) {
+        el.addEventListener("click", function () {
+          closeMenu(false);
+        });
+      });
 
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && menu.classList.contains("is-open")) {
@@ -639,7 +722,9 @@
     var navSearchJump = document.getElementById("foh-nav-search-jump");
     if (!input || !grid) return;
 
-    var cards = Array.prototype.slice.call(document.querySelectorAll(".foh-service-card"));
+    var cards = Array.prototype.slice.call(
+      document.querySelectorAll(".foh-service-card"),
+    );
 
     function applyFilter(scrollToGrid) {
       var raw = input.value.trim();
@@ -652,7 +737,9 @@
 
       if (tokens.length === 0) {
         grid.classList.remove("is-filtering");
-        cards.forEach(function (c) { c.classList.remove("is-hidden"); });
+        cards.forEach(function (c) {
+          c.classList.remove("is-hidden");
+        });
         if (feedback) feedback.setAttribute("hidden", "");
         if (emptyState) emptyState.setAttribute("hidden", "");
         grid.dispatchEvent(new CustomEvent("foh:slider-refresh"));
@@ -662,8 +749,14 @@
       grid.classList.add("is-filtering");
       var visible = 0;
       cards.forEach(function (card) {
-        var haystack = ((card.getAttribute("data-keywords") || "") + " " + card.textContent).toLowerCase();
-        var match = tokens.every(function (t) { return haystack.indexOf(t) !== -1; });
+        var haystack = (
+          (card.getAttribute("data-keywords") || "") +
+          " " +
+          card.textContent
+        ).toLowerCase();
+        var match = tokens.every(function (t) {
+          return haystack.indexOf(t) !== -1;
+        });
         if (match) {
           card.classList.remove("is-hidden");
           visible += 1;
@@ -673,7 +766,13 @@
       });
 
       if (feedback && status) {
-        status.textContent = "Showing " + visible + (visible === 1 ? " matching solution" : " matching solutions") + ' for "' + raw + '"';
+        status.textContent =
+          "Showing " +
+          visible +
+          (visible === 1 ? " matching solution" : " matching solutions") +
+          ' for "' +
+          raw +
+          '"';
         feedback.removeAttribute("hidden");
       }
 
@@ -685,10 +784,14 @@
       grid.dispatchEvent(new CustomEvent("foh:slider-refresh"));
 
       if (scrollToGrid) {
-        var firstVisible = cards.find(function (c) { return !c.classList.contains("is-hidden"); });
-        var target = (visible === 1 && firstVisible && firstVisible.id === "smart-tracker")
-          ? firstVisible
-          : (document.getElementById("hr-tools") || document.getElementById("what-we-do"));
+        var firstVisible = cards.find(function (c) {
+          return !c.classList.contains("is-hidden");
+        });
+        var target =
+          visible === 1 && firstVisible && firstVisible.id === "smart-tracker"
+            ? firstVisible
+            : document.getElementById("hr-tools") ||
+              document.getElementById("what-we-do");
         smoothScrollToTarget(target, -92);
       }
     }
@@ -709,11 +812,15 @@
     if (navSearchJump) {
       navSearchJump.addEventListener("click", function () {
         smoothScrollToTarget(form, -140);
-        window.setTimeout(function () { input.focus(); }, 480);
+        window.setTimeout(function () {
+          input.focus();
+        }, 480);
       });
     }
 
-    input.addEventListener("input", function () { applyFilter(false); });
+    input.addEventListener("input", function () {
+      applyFilter(false);
+    });
     if (clearBtn) clearBtn.addEventListener("click", clearSearch);
     if (resetBtn) resetBtn.addEventListener("click", clearSearch);
     if (emptyResetBtn) emptyResetBtn.addEventListener("click", clearSearch);
@@ -770,17 +877,36 @@
       var data = PRACTICE_DETAILS[key];
       if (!data) return;
 
-      var itemsHtml = data.deliverables.map(function (d) { return "<li>" + d + "</li>"; }).join("");
+      var itemsHtml = data.deliverables
+        .map(function (d) {
+          return "<li>" + d + "</li>";
+        })
+        .join("");
       var isTracker = key === "smart-tracker";
-      var actionLabel = isTracker ? "Request a Live Demo" : "Discuss This Service";
-      var href = isTracker && window.FO_DEMO_URL ? window.FO_DEMO_URL : getConsultUrl("Inquiry: " + data.title);
+      var actionLabel = isTracker
+        ? "Request a Live Demo"
+        : "Discuss This Service";
+      var href =
+        isTracker && window.FO_DEMO_URL
+          ? window.FO_DEMO_URL
+          : getConsultUrl("Inquiry: " + data.title);
 
       var bodyHtml =
-        '<p class="foh-modal-desc">' + data.description + "</p>" +
-        '<ul class="foh-modal-list">' + itemsHtml + "</ul>" +
-        '<p class="foh-modal-meta">' + data.meta + "</p>" +
+        '<p class="foh-modal-desc">' +
+        data.description +
+        "</p>" +
+        '<ul class="foh-modal-list">' +
+        itemsHtml +
+        "</ul>" +
+        '<p class="foh-modal-meta">' +
+        data.meta +
+        "</p>" +
         '<div class="foh-modal-actions">' +
-        '<a href="' + href + '" class="foh-btn foh-btn-primary">' + actionLabel + "</a>" +
+        '<a href="' +
+        href +
+        '" class="foh-btn foh-btn-primary">' +
+        actionLabel +
+        "</a>" +
         '<button type="button" class="foh-btn foh-btn-outline" data-modal-dismiss>Close</button>' +
         "</div>";
 
@@ -793,17 +919,29 @@
       var mc = MASTERCLASS_DETAILS[key];
       if (!mc) return;
 
-      var itemsHtml = mc.deliverables.map(function (d) { return "<li>" + d + "</li>"; }).join("");
+      var itemsHtml = mc.deliverables
+        .map(function (d) {
+          return "<li>" + d + "</li>";
+        })
+        .join("");
       var reserveHref = getConsultUrl("Masterclass Registration: " + mc.title);
       var extBtn = mc.externalUrl
-        ? '<a href="' + mc.externalUrl + '" target="_blank" rel="noopener noreferrer" class="foh-btn foh-btn-outline">Open Programme Page</a>'
+        ? '<a href="' +
+          mc.externalUrl +
+          '" target="_blank" rel="noopener noreferrer" class="foh-btn foh-btn-outline">Open Programme Page</a>'
         : "";
 
       var bodyHtml =
-        '<p class="foh-modal-desc">' + mc.summary + "</p>" +
-        '<ul class="foh-modal-list">' + itemsHtml + "</ul>" +
+        '<p class="foh-modal-desc">' +
+        mc.summary +
+        "</p>" +
+        '<ul class="foh-modal-list">' +
+        itemsHtml +
+        "</ul>" +
         '<div class="foh-modal-actions">' +
-        '<a href="' + reserveHref + '" class="foh-btn foh-btn-primary">Reserve Seat / Inquire</a>' +
+        '<a href="' +
+        reserveHref +
+        '" class="foh-btn foh-btn-primary">Reserve Seat / Inquire</a>' +
         extBtn +
         '<button type="button" class="foh-btn foh-btn-outline" data-modal-dismiss>Close</button>' +
         "</div>";
@@ -820,33 +958,39 @@
       });
     });
 
-    document.querySelectorAll("#foh-bento-grid .foh-card[data-service-id]").forEach(function (card) {
-      card.addEventListener("click", function (e) {
-        if (e.target.closest("a, [data-open-service]")) return;
-        openServiceModal(card.getAttribute("data-service-id"));
-      });
-      card.addEventListener("keydown", function (e) {
-        if (e.key === "Enter" || e.key === " ") {
-          if (e.target.closest("a, button")) return;
-          e.preventDefault();
+    document
+      .querySelectorAll("#foh-bento-grid .foh-card[data-service-id]")
+      .forEach(function (card) {
+        card.addEventListener("click", function (e) {
+          if (e.target.closest("a, [data-open-service]")) return;
           openServiceModal(card.getAttribute("data-service-id"));
-        }
+        });
+        card.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            if (e.target.closest("a, button")) return;
+            e.preventDefault();
+            openServiceModal(card.getAttribute("data-service-id"));
+          }
+        });
       });
-    });
 
-    document.querySelectorAll("button[data-open-masterclass]").forEach(function (btn) {
-      btn.addEventListener("click", function (e) {
-        e.stopPropagation();
-        openMasterclassModal(btn.getAttribute("data-open-masterclass"));
+    document
+      .querySelectorAll("button[data-open-masterclass]")
+      .forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          openMasterclassModal(btn.getAttribute("data-open-masterclass"));
+        });
       });
-    });
 
-    document.querySelectorAll(".foh-mc-card[data-open-masterclass]").forEach(function (card) {
-      card.addEventListener("click", function (e) {
-        if (e.target.closest("a, button")) return;
-        openMasterclassModal(card.getAttribute("data-open-masterclass"));
+    document
+      .querySelectorAll(".foh-mc-card[data-open-masterclass]")
+      .forEach(function (card) {
+        card.addEventListener("click", function (e) {
+          if (e.target.closest("a, button")) return;
+          openMasterclassModal(card.getAttribute("data-open-masterclass"));
+        });
       });
-    });
 
     document.querySelectorAll("[data-consult-trigger]").forEach(function (btn) {
       btn.addEventListener("click", function (e) {
@@ -863,11 +1007,19 @@
           "<li><strong>Accreditation:</strong> ISO 9001:2015 Certified · Serving East Africa Since 2006</li>" +
           "</ul>" +
           '<div class="foh-modal-actions">' +
-          '<a href="' + getConsultUrl("Discovery Session Request - Future Options Consulting Ltd.") + '" class="foh-btn foh-btn-primary">Email Senior Consultants</a>' +
+          '<a href="' +
+          getConsultUrl(
+            "Discovery Session Request - Future Options Consulting Ltd.",
+          ) +
+          '" class="foh-btn foh-btn-primary">Email Senior Consultants</a>' +
           '<button type="button" class="foh-btn foh-btn-outline" data-modal-dismiss>Close</button>' +
           "</div>";
 
-        openModal("Book a Consultation", "Schedule a 30-Minute Discovery Session", bodyHtml);
+        openModal(
+          "Book a Consultation",
+          "Schedule a 30-Minute Discovery Session",
+          bodyHtml,
+        );
         var dismissBtn = bodyEl.querySelector("[data-modal-dismiss]");
         if (dismissBtn) dismissBtn.addEventListener("click", closeModal);
       });
@@ -888,11 +1040,17 @@
           "<li>ISO 9001:2015 Certified Delivery across Uganda &amp; East Africa</li>" +
           "</ul>" +
           '<div class="foh-modal-actions">' +
-          '<a href="' + getConsultUrl("Request: Future Options Corporate Profile PDF") + '" class="foh-btn foh-btn-primary">Request Profile PDF via Email</a>' +
+          '<a href="' +
+          getConsultUrl("Request: Future Options Corporate Profile PDF") +
+          '" class="foh-btn foh-btn-primary">Request Profile PDF via Email</a>' +
           '<button type="button" class="foh-btn foh-btn-outline" data-modal-dismiss>Close</button>' +
           "</div>";
 
-        openModal("Corporate Capability Profile", "Future Options Consulting Ltd.", bodyHtml);
+        openModal(
+          "Corporate Capability Profile",
+          "Future Options Consulting Ltd.",
+          bodyHtml,
+        );
         var dismissBtn = bodyEl.querySelector("[data-modal-dismiss]");
         if (dismissBtn) dismissBtn.addEventListener("click", closeModal);
       });
@@ -904,21 +1062,38 @@
         var job = JOB_OPENINGS[key];
         if (!job) return;
 
-        var itemsHtml = job.highlights.map(function (h) { return "<li>" + h + "</li>"; }).join("");
-        var applyHref = window.FO_JOBS_URL && String(window.FO_JOBS_URL).trim()
-          ? window.FO_JOBS_URL.trim()
-          : getConsultUrl("Job Application: " + job.title + " (" + job.org + ")");
+        var itemsHtml = job.highlights
+          .map(function (h) {
+            return "<li>" + h + "</li>";
+          })
+          .join("");
+        var applyHref =
+          window.FO_JOBS_URL && String(window.FO_JOBS_URL).trim()
+            ? window.FO_JOBS_URL.trim()
+            : getConsultUrl(
+                "Job Application: " + job.title + " (" + job.org + ")",
+              );
 
         var bodyHtml =
-          '<p class="foh-modal-desc">' + job.summary + "</p>" +
+          '<p class="foh-modal-desc">' +
+          job.summary +
+          "</p>" +
           '<ul class="foh-modal-list">' +
-          "<li><strong>Employer:</strong> " + job.org + "</li>" +
-          "<li><strong>Location:</strong> " + job.location + "</li>" +
-          "<li><strong>Deadline:</strong> " + job.deadline + "</li>" +
+          "<li><strong>Employer:</strong> " +
+          job.org +
+          "</li>" +
+          "<li><strong>Location:</strong> " +
+          job.location +
+          "</li>" +
+          "<li><strong>Deadline:</strong> " +
+          job.deadline +
+          "</li>" +
           itemsHtml +
           "</ul>" +
           '<div class="foh-modal-actions">' +
-          '<a href="' + applyHref + '" class="foh-btn foh-btn-primary">Apply / Inquire Now</a>' +
+          '<a href="' +
+          applyHref +
+          '" class="foh-btn foh-btn-primary">Apply / Inquire Now</a>' +
           '<button type="button" class="foh-btn foh-btn-outline" data-modal-dismiss>Close</button>' +
           "</div>";
 
@@ -984,7 +1159,8 @@
             fileHint.textContent = "Selected: " + f.name + " (" + kb + " KB)";
             fileHint.className = "foh-cv-file-name";
           } else {
-            fileHint.textContent = "Accepted formats: .pdf, .doc, .docx (up to 5 MB)";
+            fileHint.textContent =
+              "Accepted formats: .pdf, .doc, .docx (up to 5 MB)";
             fileHint.className = "foh-cv-drop-hint";
           }
         });
@@ -994,8 +1170,12 @@
         form.addEventListener("submit", function (e) {
           e.preventDefault();
           var name = (bodyEl.querySelector("#foh-cv-name").value || "").trim();
-          var email = (bodyEl.querySelector("#foh-cv-email").value || "").trim();
-          var phone = (bodyEl.querySelector("#foh-cv-phone").value || "").trim();
+          var email = (
+            bodyEl.querySelector("#foh-cv-email").value || ""
+          ).trim();
+          var phone = (
+            bodyEl.querySelector("#foh-cv-phone").value || ""
+          ).trim();
           var field = (bodyEl.querySelector("#foh-cv-role").value || "").trim();
           var file = fileInput && fileInput.files ? fileInput.files[0] : null;
 
@@ -1005,7 +1185,9 @@
           }
 
           if (!name || !email || !phone || !field) {
-            showErr("Please complete your name, email, phone number, and primary career field.");
+            showErr(
+              "Please complete your name, email, phone number, and primary career field.",
+            );
             return;
           }
           if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -1028,29 +1210,51 @@
           errorBox.setAttribute("hidden", "");
 
           function escapeHtml(str) {
-            return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+            return String(str)
+              .replace(/&/g, "&amp;")
+              .replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;")
+              .replace(/"/g, "&quot;");
           }
 
           function renderSuccess() {
-            var mailHref = getConsultUrl("CV Submission: " + name + " (" + field + ")");
+            var mailHref = getConsultUrl(
+              "CV Submission: " + name + " (" + field + ")",
+            );
             bodyEl.innerHTML =
               '<div class="foh-cv-success">' +
-              "<strong>CV Details Recorded for " + escapeHtml(name) + "</strong>" +
-              "<span>File ready: <strong>" + escapeHtml(file.name) + "</strong> · Primary Field: " + escapeHtml(field) + "</span>" +
+              "<strong>CV Details Recorded for " +
+              escapeHtml(name) +
+              "</strong>" +
+              "<span>File ready: <strong>" +
+              escapeHtml(file.name) +
+              "</strong> · Primary Field: " +
+              escapeHtml(field) +
+              "</span>" +
               "<span>Our Kampala recruitment desk reviews submissions for active Hot Jobs and upcoming mandates. You can also send your file directly via email below.</span>" +
               "</div>" +
               '<div class="foh-modal-actions">' +
-              '<a href="' + mailHref + '" class="foh-btn foh-btn-primary">Send Copy to info@futureoptions.org</a>' +
+              '<a href="' +
+              mailHref +
+              '" class="foh-btn foh-btn-primary">Send Copy to info@futureoptions.org</a>' +
               '<button type="button" class="foh-btn foh-btn-outline" data-modal-dismiss>Close</button>' +
               "</div>";
             var doneClose = bodyEl.querySelector("[data-modal-dismiss]");
             if (doneClose) doneClose.addEventListener("click", closeModal);
           }
 
-          if (window.FO_CV_UPLOAD_ENDPOINT && String(window.FO_CV_UPLOAD_ENDPOINT).trim() && typeof FormData === "function") {
+          if (
+            window.FO_CV_UPLOAD_ENDPOINT &&
+            String(window.FO_CV_UPLOAD_ENDPOINT).trim() &&
+            typeof FormData === "function"
+          ) {
             var fd = new FormData(form);
-            fetch(window.FO_CV_UPLOAD_ENDPOINT.trim(), { method: "POST", body: fd })
-              .then(renderSuccess).catch(renderSuccess);
+            fetch(window.FO_CV_UPLOAD_ENDPOINT.trim(), {
+              method: "POST",
+              body: fd,
+            })
+              .then(renderSuccess)
+              .catch(renderSuccess);
           } else {
             renderSuccess();
           }
@@ -1058,34 +1262,44 @@
       }
     }
 
-    document.querySelectorAll("[data-upload-cv-trigger], [data-candidate-register]").forEach(function (btn) {
-      btn.addEventListener("click", openUploadCvModal);
-    });
-
-    document.querySelectorAll("[data-more-jobs-trigger]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        if (window.FO_JOBS_URL && String(window.FO_JOBS_URL).trim()) {
-          window.location.href = window.FO_JOBS_URL.trim();
-          return;
-        }
-        var bodyHtml =
-          '<p class="foh-modal-desc">Browse active vacancies curated by Future Options Recruitment across East Africa, or register your CV to receive alerts when senior roles open.</p>' +
-          '<ul class="foh-modal-list">' +
-          "<li>Primary Head Teacher · Bukomero, Kiboga (Deadline: 31 Dec 2026)</li>" +
-          "<li>Sales Representative · Kampala (Deadline: 18 Dec 2026)</li>" +
-          "<li>Medical Sales Representative · Kampala (Deadline: 18 Dec 2026)</li>" +
-          "<li>Chief Technology and Enterprise Solutions Officer · Kampala (Deadline: 18 Dec 2026)</li>" +
-          "</ul>" +
-          '<div class="foh-modal-actions">' +
-          '<a href="' + getConsultUrl("Jobs Portal & Vacancy Inquiry") + '" class="foh-btn foh-btn-primary">Request Full Vacancy List</a>' +
-          '<button type="button" class="foh-btn foh-btn-outline" data-modal-dismiss>Close</button>' +
-          "</div>";
-
-        openModal("East Africa Careers", "Active Job Opportunities", bodyHtml);
-        var dismissBtn = bodyEl.querySelector("[data-modal-dismiss]");
-        if (dismissBtn) dismissBtn.addEventListener("click", closeModal);
+    document
+      .querySelectorAll("[data-upload-cv-trigger], [data-candidate-register]")
+      .forEach(function (btn) {
+        btn.addEventListener("click", openUploadCvModal);
       });
-    });
+
+    document
+      .querySelectorAll("[data-more-jobs-trigger]")
+      .forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (window.FO_JOBS_URL && String(window.FO_JOBS_URL).trim()) {
+            window.location.href = window.FO_JOBS_URL.trim();
+            return;
+          }
+          var bodyHtml =
+            '<p class="foh-modal-desc">Browse active vacancies curated by Future Options Recruitment across East Africa, or register your CV to receive alerts when senior roles open.</p>' +
+            '<ul class="foh-modal-list">' +
+            "<li>Primary Head Teacher · Bukomero, Kiboga (Deadline: 31 Dec 2026)</li>" +
+            "<li>Sales Representative · Kampala (Deadline: 18 Dec 2026)</li>" +
+            "<li>Medical Sales Representative · Kampala (Deadline: 18 Dec 2026)</li>" +
+            "<li>Chief Technology and Enterprise Solutions Officer · Kampala (Deadline: 18 Dec 2026)</li>" +
+            "</ul>" +
+            '<div class="foh-modal-actions">' +
+            '<a href="' +
+            getConsultUrl("Jobs Portal & Vacancy Inquiry") +
+            '" class="foh-btn foh-btn-primary">Request Full Vacancy List</a>' +
+            '<button type="button" class="foh-btn foh-btn-outline" data-modal-dismiss>Close</button>' +
+            "</div>";
+
+          openModal(
+            "East Africa Careers",
+            "Active Job Opportunities",
+            bodyHtml,
+          );
+          var dismissBtn = bodyEl.querySelector("[data-modal-dismiss]");
+          if (dismissBtn) dismissBtn.addEventListener("click", closeModal);
+        });
+      });
 
     document.querySelectorAll("[data-open-resource]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -1093,21 +1307,40 @@
         var article = RESOURCE_ARTICLES[key];
         if (!article) return;
 
-        var itemsHtml = article.points.map(function (pt) { return "<li>" + pt + "</li>"; }).join("");
-        var href = window.FO_RESOURCES_URL && String(window.FO_RESOURCES_URL).trim()
-          ? window.FO_RESOURCES_URL.trim()
-          : getConsultUrl("Resource Brief Inquiry: " + article.title);
+        var itemsHtml = article.points
+          .map(function (pt) {
+            return "<li>" + pt + "</li>";
+          })
+          .join("");
+        var href =
+          window.FO_RESOURCES_URL && String(window.FO_RESOURCES_URL).trim()
+            ? window.FO_RESOURCES_URL.trim()
+            : getConsultUrl("Resource Brief Inquiry: " + article.title);
 
         var bodyHtml =
-          '<p class="foh-modal-desc">' + article.summary + "</p>" +
-          '<ul class="foh-modal-list">' + itemsHtml + "</ul>" +
-          '<p class="foh-modal-meta">Published ' + article.date + " · Category: " + article.category + "</p>" +
+          '<p class="foh-modal-desc">' +
+          article.summary +
+          "</p>" +
+          '<ul class="foh-modal-list">' +
+          itemsHtml +
+          "</ul>" +
+          '<p class="foh-modal-meta">Published ' +
+          article.date +
+          " · Category: " +
+          article.category +
+          "</p>" +
           '<div class="foh-modal-actions">' +
-          '<a href="' + href + '" class="foh-btn foh-btn-primary">Discuss With Our Consultants</a>' +
+          '<a href="' +
+          href +
+          '" class="foh-btn foh-btn-primary">Discuss With Our Consultants</a>' +
           '<button type="button" class="foh-btn foh-btn-outline" data-modal-dismiss>Close</button>' +
           "</div>";
 
-        openModal(article.category + " · " + article.date, article.title, bodyHtml);
+        openModal(
+          article.category + " · " + article.date,
+          article.title,
+          bodyHtml,
+        );
         var dismissBtn = bodyEl.querySelector("[data-modal-dismiss]");
         if (dismissBtn) dismissBtn.addEventListener("click", closeModal);
       });
@@ -1127,11 +1360,17 @@
           "<li><strong>April 20, 2026:</strong> ESG in Human Resource Management</li>" +
           "</ul>" +
           '<div class="foh-modal-actions">' +
-          '<a href="' + getConsultUrl("Request: HR Insights & Resource Library") + '" class="foh-btn foh-btn-primary">Request Full Insights Archive</a>' +
+          '<a href="' +
+          getConsultUrl("Request: HR Insights & Resource Library") +
+          '" class="foh-btn foh-btn-primary">Request Full Insights Archive</a>' +
           '<button type="button" class="foh-btn foh-btn-outline" data-modal-dismiss>Close</button>' +
           "</div>";
 
-        openModal("Insights & Publications", "Future Options Resources", bodyHtml);
+        openModal(
+          "Insights & Publications",
+          "Future Options Resources",
+          bodyHtml,
+        );
         var dismissBtn = bodyEl.querySelector("[data-modal-dismiss]");
         if (dismissBtn) dismissBtn.addEventListener("click", closeModal);
       });
@@ -1141,72 +1380,93 @@
       privacy: {
         title: "Privacy Policy",
         kicker: "Legal & Compliance",
-        summary: "Future Options Consulting Limited is committed to safeguarding personal and candidate information processed across recruitment, psychometric assessment, HR outsourcing, and advisory engagements in accordance with the Data Protection and Privacy Act (Uganda).",
+        summary:
+          "Future Options Consulting Limited is committed to safeguarding personal and candidate information processed across recruitment, psychometric assessment, HR outsourcing, and advisory engagements in accordance with the Data Protection and Privacy Act (Uganda).",
         bullets: [
           "Candidate CVs and assessment data are used strictly for agreed recruitment and HR consulting processes.",
           "Payroll and Employee-of-Record records are handled under strict confidentiality and statutory compliance controls.",
-          "For data access or removal inquiries, email info@futureoptions.org."
-        ]
+          "For data access or removal inquiries, email info@futureoptions.org.",
+        ],
       },
       "data-protection": {
         title: "Data Protection & Privacy Compliance",
         kicker: "Regulatory Governance",
-        summary: "As an ISO 9001:2015, ISO 14001:2015 and ISO 45001:2018 certified consultancy, Future Options maintains structured technical and organisational safeguards for client, employee, and candidate data.",
+        summary:
+          "As an ISO 9001:2015, ISO 14001:2015 and ISO 45001:2018 certified consultancy, Future Options maintains structured technical and organisational safeguards for client, employee, and candidate data.",
         bullets: [
           "Registered and operating in strict compliance with the Data Protection and Privacy Act, 2019 (Uganda) and East African statutory obligations.",
           "Role-based access control and confidential encryption across payroll, psychometric assessment, and background verification workflows.",
-          "Subject access, correction, and deletion requests are processed within statutory timelines via info@futureoptions.org."
-        ]
+          "Subject access, correction, and deletion requests are processed within statutory timelines via info@futureoptions.org.",
+        ],
       },
       terms: {
         title: "Terms & Conditions",
         kicker: "Legal & Compliance",
-        summary: "Use of this website, training registration portals, and published advisory insights is governed by Future Options Consulting Limited standard service conditions.",
+        summary:
+          "Use of this website, training registration portals, and published advisory insights is governed by Future Options Consulting Limited standard service conditions.",
         bullets: [
           "Consulting scopes, SLA deliverables, and training cohort fees are confirmed in writing prior to engagement commencement.",
           "All psychometric tools, FO Goal Tracker frameworks, and course materials remain the intellectual property of Future Options.",
-          "Disputes or clarifications relating to website information are governed under the laws of the Republic of Uganda."
-        ]
+          "Disputes or clarifications relating to website information are governed under the laws of the Republic of Uganda.",
+        ],
       },
       contract: {
         title: "Client Contract & Engagement Details",
         kicker: "Commercial Terms",
-        summary: "Every corporate mandate, executive search retainer, HR outsourcing contract, and Employer-of-Record arrangement is backed by a transparent Master Service Agreement.",
+        summary:
+          "Every corporate mandate, executive search retainer, HR outsourcing contract, and Employer-of-Record arrangement is backed by a transparent Master Service Agreement.",
         bullets: [
           "Clearly defined scope of work, turnaround SLAs, statutory remittance schedules, and replacement guarantees.",
           "Dedicated engagement lead at 13th Floor, DTB Center, Kampala Road, Kampala.",
-          "Request a sample Master Service Agreement or vendor onboarding pack via info@futureoptions.org."
-        ]
+          "Request a sample Master Service Agreement or vendor onboarding pack via info@futureoptions.org.",
+        ],
       },
       cookies: {
         title: "Cookie Notice",
         kicker: "Legal & Compliance",
-        summary: "This website is engineered for minimal technical footprint, storing no intrusive third-party advertising trackers.",
+        summary:
+          "This website is engineered for minimal technical footprint, storing no intrusive third-party advertising trackers.",
         bullets: [
           "Essential browser state only (such as accessible dialog focus and UI interactions).",
           "No third-party marketing trackers are bundled inside the static codebase.",
-          "Questions regarding website data practices may be directed to info@futureoptions.org."
-        ]
-      }
+          "Questions regarding website data practices may be directed to info@futureoptions.org.",
+        ],
+      },
     };
 
     document.querySelectorAll("[data-open-policy]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var key = btn.getAttribute("data-open-policy");
-        if (key === "privacy" && window.FO_PRIVACY_URL && String(window.FO_PRIVACY_URL).trim()) {
+        if (
+          key === "privacy" &&
+          window.FO_PRIVACY_URL &&
+          String(window.FO_PRIVACY_URL).trim()
+        ) {
           window.location.href = window.FO_PRIVACY_URL.trim();
           return;
         }
-        if (key === "cookies" && window.FO_COOKIES_URL && String(window.FO_COOKIES_URL).trim()) {
+        if (
+          key === "cookies" &&
+          window.FO_COOKIES_URL &&
+          String(window.FO_COOKIES_URL).trim()
+        ) {
           window.location.href = window.FO_COOKIES_URL.trim();
           return;
         }
         var doc = POLICY_NOTICES[key];
         if (!doc) return;
-        var itemsHtml = doc.bullets.map(function (b) { return "<li>" + b + "</li>"; }).join("");
+        var itemsHtml = doc.bullets
+          .map(function (b) {
+            return "<li>" + b + "</li>";
+          })
+          .join("");
         var bodyHtml =
-          '<p class="foh-modal-desc">' + doc.summary + "</p>" +
-          '<ul class="foh-modal-list">' + itemsHtml + "</ul>" +
+          '<p class="foh-modal-desc">' +
+          doc.summary +
+          "</p>" +
+          '<ul class="foh-modal-list">' +
+          itemsHtml +
+          "</ul>" +
           '<div class="foh-modal-actions">' +
           '<button type="button" class="foh-btn foh-btn-primary" data-modal-dismiss>Close</button>' +
           "</div>";
@@ -1224,7 +1484,9 @@
   function initMetricsCountUp() {
     var items = document.querySelectorAll("[data-count-target]");
     if (!items.length) return;
-    var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var reducedMotion =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function formatValue(num, decimals, suffix) {
       if (decimals > 0) return num.toFixed(decimals) + (suffix || "");
@@ -1235,7 +1497,10 @@
       if (el.getAttribute("data-counted") === "true") return;
       el.setAttribute("data-counted", "true");
       var target = parseFloat(el.getAttribute("data-count-target"));
-      var decimals = parseInt(el.getAttribute("data-count-decimals") || "0", 10);
+      var decimals = parseInt(
+        el.getAttribute("data-count-decimals") || "0",
+        10,
+      );
       var suffix = el.getAttribute("data-count-suffix") || "";
       if (isNaN(target)) return;
 
@@ -1257,27 +1522,36 @@
         else el.textContent = formatValue(target, decimals, suffix);
       }
 
-      if (delayMs && delayMs > 0) window.setTimeout(function () { window.requestAnimationFrame(step); }, delayMs);
+      if (delayMs && delayMs > 0)
+        window.setTimeout(function () {
+          window.requestAnimationFrame(step);
+        }, delayMs);
       else window.requestAnimationFrame(step);
     }
 
     if ("IntersectionObserver" in window) {
-      var observer = new IntersectionObserver(function (entries, obs) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            animateItem(entry.target, 0);
-            obs.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.15 });
+      var observer = new IntersectionObserver(
+        function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              animateItem(entry.target, 0);
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 },
+      );
 
       items.forEach(function (el) {
         var rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight && rect.bottom >= 0) animateItem(el, 220);
+        if (rect.top < window.innerHeight && rect.bottom >= 0)
+          animateItem(el, 220);
         else observer.observe(el);
       });
     } else {
-      items.forEach(function (el) { animateItem(el, 0); });
+      items.forEach(function (el) {
+        animateItem(el, 0);
+      });
     }
   }
 
@@ -1288,23 +1562,35 @@
     var topbar = document.getElementById("foh-topbar");
     var progressBar = document.getElementById("foh-scroll-progress");
     var backTopBtn = document.getElementById("foh-back-top");
-    var navLinks = Array.prototype.slice.call(document.querySelectorAll(".foh-nav-link[href^='#']"));
+    var navLinks = Array.prototype.slice.call(
+      document.querySelectorAll(".foh-nav-link[href^='#']"),
+    );
 
-    var spyTargets = navLinks.map(function (link) {
-      var id = link.getAttribute("href").slice(1);
-      var target = document.getElementById(id);
-      return target ? { link: link, target: target } : null;
-    }).filter(Boolean).sort(function (a, b) {
-      return a.target.getBoundingClientRect().top - b.target.getBoundingClientRect().top;
-    });
+    var spyTargets = navLinks
+      .map(function (link) {
+        var id = link.getAttribute("href").slice(1);
+        var target = document.getElementById(id);
+        return target ? { link: link, target: target } : null;
+      })
+      .filter(Boolean)
+      .sort(function (a, b) {
+        return (
+          a.target.getBoundingClientRect().top -
+          b.target.getBoundingClientRect().top
+        );
+      });
 
     var ticking = false;
 
     function updateOnScroll() {
       ticking = false;
       var scrollY = window.scrollY || window.pageYOffset || 0;
-      var docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0;
+      var docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      var pct =
+        docHeight > 0
+          ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100))
+          : 0;
 
       if (topbar) {
         if (scrollY > 56) topbar.classList.add("is-scrolled");
@@ -1323,22 +1609,31 @@
         spyTargets.forEach(function (item) {
           if (item.target.getBoundingClientRect().top <= 175) activeItem = item;
         });
-        navLinks.forEach(function (l) { l.classList.remove("is-active"); });
+        navLinks.forEach(function (l) {
+          l.classList.remove("is-active");
+        });
         if (activeItem) activeItem.link.classList.add("is-active");
       }
     }
 
-    window.addEventListener("scroll", function () {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(updateOnScroll);
-      }
-    }, { passive: true });
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateOnScroll);
+        }
+      },
+      { passive: true },
+    );
     updateOnScroll();
 
     if (backTopBtn) {
       backTopBtn.addEventListener("click", function () {
-        if (window.__fohLenis && typeof window.__fohLenis.scrollTo === "function") {
+        if (
+          window.__fohLenis &&
+          typeof window.__fohLenis.scrollTo === "function"
+        ) {
           window.__fohLenis.scrollTo(0, { duration: 1.15 });
         } else {
           window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1357,7 +1652,10 @@
         var targetEl = document.getElementById(id);
         if (targetEl) {
           e.preventDefault();
-          smoothScrollToTarget(targetEl === document.body ? 0 : targetEl, targetEl === document.body ? 0 : -86);
+          smoothScrollToTarget(
+            targetEl === document.body ? 0 : targetEl,
+            targetEl === document.body ? 0 : -86,
+          );
         }
       });
     });
@@ -1367,10 +1665,14 @@
      8. Sticky HR Tools Dual-Buffer Crossfade Switcher + Interactive Cascade
      ------------------------------------------------------------------------ */
   function initStickyPracticesAndCascade() {
-    var cascadeSteps = Array.prototype.slice.call(document.querySelectorAll(".foh-cascade-step"));
+    var cascadeSteps = Array.prototype.slice.call(
+      document.querySelectorAll(".foh-cascade-step"),
+    );
     cascadeSteps.forEach(function (step) {
       function activate() {
-        cascadeSteps.forEach(function (s) { s.classList.remove("is-active"); });
+        cascadeSteps.forEach(function (s) {
+          s.classList.remove("is-active");
+        });
         step.classList.add("is-active");
       }
       step.addEventListener("mouseenter", activate);
@@ -1383,7 +1685,9 @@
     var previewTitle = document.getElementById("foh-tools-preview-title");
     var previewBadge = document.getElementById("foh-tools-index-badge");
     var previewCta = document.getElementById("foh-tools-preview-cta");
-    var cards = Array.prototype.slice.call(document.querySelectorAll("#foh-bento-grid .foh-card"));
+    var cards = Array.prototype.slice.call(
+      document.querySelectorAll("#foh-bento-grid .foh-card"),
+    );
     if (!cards.length) return;
 
     var activeBuffer = "a";
@@ -1413,7 +1717,10 @@
 
       swapToken += 1;
       var token = swapToken;
-      if (fadeTimer) { clearTimeout(fadeTimer); fadeTimer = null; }
+      if (fadeTimer) {
+        clearTimeout(fadeTimer);
+        fadeTimer = null;
+      }
 
       function beginVeilTransition() {
         if (token !== swapToken) return;
@@ -1472,7 +1779,9 @@
 
     function activateCard(card) {
       var serviceId = card.getAttribute("data-service-id") || "";
-      cards.forEach(function (c) { c.classList.remove("is-focus-card"); });
+      cards.forEach(function (c) {
+        c.classList.remove("is-focus-card");
+      });
       card.classList.add("is-focus-card");
 
       if (previewCta && serviceId) {
@@ -1492,20 +1801,32 @@
     }
 
     cards.forEach(function (card) {
-      card.addEventListener("mouseenter", function () { activateCard(card); });
-      card.addEventListener("focusin", function () { activateCard(card); });
+      card.addEventListener("mouseenter", function () {
+        activateCard(card);
+      });
+      card.addEventListener("focusin", function () {
+        activateCard(card);
+      });
     });
 
     if ("IntersectionObserver" in window && window.innerWidth >= 992) {
-      var obs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting && !entry.target.classList.contains("is-hidden")) {
-            activateCard(entry.target);
-          }
-        });
-      }, { rootMargin: "-32% 0px -46% 0px", threshold: 0.08 });
+      var obs = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (
+              entry.isIntersecting &&
+              !entry.target.classList.contains("is-hidden")
+            ) {
+              activateCard(entry.target);
+            }
+          });
+        },
+        { rootMargin: "-32% 0px -46% 0px", threshold: 0.08 },
+      );
 
-      cards.forEach(function (c) { obs.observe(c); });
+      cards.forEach(function (c) {
+        obs.observe(c);
+      });
     }
   }
 
@@ -1521,43 +1842,55 @@
     var counter = document.getElementById("foh-rev-counter");
     if (!viewport || !track) return;
 
-    var cards = Array.prototype.slice.call(track.querySelectorAll(".foh-review-card"));
+    var cards = Array.prototype.slice.call(
+      track.querySelectorAll(".foh-review-card"),
+    );
     if (!cards.length) return;
 
     if (typeof window.Swiper === "function") {
-      var sw = new window.Swiper(viewport, {
+      function updateSwMeta(instance) {
+        var s = instance || swInstance;
+        var visible = window.innerWidth >= 720 ? 2 : 1;
+        var total = Math.max(1, cards.length - visible + 1);
+        var activeIdx = s && typeof s.activeIndex === "number" ? s.activeIndex : 0;
+        var current = Math.min(total, Math.max(1, activeIdx + 1));
+        if (counter) counter.textContent = current + "/" + total;
+        if (progress)
+          progress.style.width = ((current / total) * 100).toFixed(1) + "%";
+      }
+
+      var swInstance = null;
+      swInstance = new window.Swiper(viewport, {
         slidesPerView: 1,
+        slidesPerGroup: 1,
         spaceBetween: 18,
         speed: 620,
         grabCursor: true,
-        watchOverflow: true,
+        rewind: true,
+        watchOverflow: false,
         breakpoints: {
-          720: { slidesPerView: 2, spaceBetween: 18 }
+          720: { slidesPerView: 2, spaceBetween: 18 },
         },
         navigation: {
           prevEl: prevBtn,
-          nextEl: nextBtn
+          nextEl: nextBtn,
         },
         on: {
-          init: updateSwMeta,
-          slideChange: updateSwMeta,
-          resize: updateSwMeta
-        }
+          init: function () { updateSwMeta(this); },
+          slideChange: function () { updateSwMeta(this); },
+          slideChangeTransitionEnd: function () { updateSwMeta(this); },
+          resize: function () { updateSwMeta(this); },
+        },
       });
 
-      function updateSwMeta() {
-        var visible = window.innerWidth >= 720 ? 2 : 1;
-        var total = Math.max(1, cards.length - visible + 1);
-        var current = Math.min(total, Math.max(1, (sw.activeIndex || 0) + 1));
-        if (counter) counter.textContent = current + "/" + total;
-        if (progress) progress.style.width = ((current / total) * 100).toFixed(1) + "%";
-      }
-      updateSwMeta();
+      updateSwMeta(swInstance);
       return;
     }
 
     var index = 0;
-    function getVisibleCount() { return window.innerWidth >= 720 ? 2 : 1; }
+    function getVisibleCount() {
+      return window.innerWidth >= 720 ? 2 : 1;
+    }
     function updateCarousel() {
       var visible = getVisibleCount();
       var totalPositions = Math.max(1, cards.length - visible + 1);
@@ -1565,22 +1898,27 @@
       if (index < 0) index = 0;
       var cardWidth = cards[0].getBoundingClientRect().width;
       var gap = parseFloat(window.getComputedStyle(track).columnGap) || 18;
-      track.style.transform = "translate3d(" + (-(index * (cardWidth + gap)).toFixed(2)) + "px, 0, 0)";
-      if (counter) counter.textContent = (index + 1) + "/" + totalPositions;
-      if (progress) progress.style.width = (((index + 1) / totalPositions) * 100).toFixed(1) + "%";
+      track.style.transform =
+        "translate3d(" + -(index * (cardWidth + gap)).toFixed(2) + "px, 0, 0)";
+      if (counter) counter.textContent = index + 1 + "/" + totalPositions;
+      if (progress)
+        progress.style.width =
+          (((index + 1) / totalPositions) * 100).toFixed(1) + "%";
     }
 
-    if (prevBtn) prevBtn.addEventListener("click", function () {
-      var totalPositions = Math.max(1, cards.length - getVisibleCount() + 1);
-      index = index <= 0 ? totalPositions - 1 : index - 1;
-      updateCarousel();
-    });
+    if (prevBtn)
+      prevBtn.addEventListener("click", function () {
+        var totalPositions = Math.max(1, cards.length - getVisibleCount() + 1);
+        index = index <= 0 ? totalPositions - 1 : index - 1;
+        updateCarousel();
+      });
 
-    if (nextBtn) nextBtn.addEventListener("click", function () {
-      var totalPositions = Math.max(1, cards.length - getVisibleCount() + 1);
-      index = index >= totalPositions - 1 ? 0 : index + 1;
-      updateCarousel();
-    });
+    if (nextBtn)
+      nextBtn.addEventListener("click", function () {
+        var totalPositions = Math.max(1, cards.length - getVisibleCount() + 1);
+        index = index >= totalPositions - 1 ? 0 : index + 1;
+        updateCarousel();
+      });
 
     window.addEventListener("resize", updateCarousel);
     updateCarousel();
@@ -1599,9 +1937,11 @@
 
     var rafId = null;
     function getVisibleItems() {
-      return Array.prototype.slice.call(track.querySelectorAll(cfg.itemSelector)).filter(function (el) {
-        return !el.classList.contains("is-hidden");
-      });
+      return Array.prototype.slice
+        .call(track.querySelectorAll(cfg.itemSelector))
+        .filter(function (el) {
+          return !el.classList.contains("is-hidden");
+        });
     }
     function getStep() {
       var items = getVisibleItems();
@@ -1611,48 +1951,112 @@
     }
     function updateCounter() {
       var items = getVisibleItems();
-      if (items.length <= 1) { bar.setAttribute("hidden", ""); return; }
+      if (items.length <= 1) {
+        bar.setAttribute("hidden", "");
+        return;
+      }
       bar.removeAttribute("hidden");
-      var idx = Math.min(items.length - 1, Math.max(0, Math.round(track.scrollLeft / getStep())));
-      if (counter) counter.textContent = String(idx + 1) + " / " + String(items.length);
+      var idx = Math.min(
+        items.length - 1,
+        Math.max(0, Math.round(track.scrollLeft / getStep())),
+      );
+      if (counter)
+        counter.textContent = String(idx + 1) + " / " + String(items.length);
     }
 
-    if (prevBtn) prevBtn.addEventListener("click", function () {
-      if (track.scrollLeft <= 4) track.scrollTo({ left: track.scrollWidth, behavior: "smooth" });
-      else track.scrollBy({ left: -getStep(), behavior: "smooth" });
-    });
+    if (prevBtn)
+      prevBtn.addEventListener("click", function () {
+        if (track.scrollLeft <= 4)
+          track.scrollTo({ left: track.scrollWidth, behavior: "smooth" });
+        else track.scrollBy({ left: -getStep(), behavior: "smooth" });
+      });
 
-    if (nextBtn) nextBtn.addEventListener("click", function () {
-      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 8) track.scrollTo({ left: 0, behavior: "smooth" });
-      else track.scrollBy({ left: getStep(), behavior: "smooth" });
-    });
+    if (nextBtn)
+      nextBtn.addEventListener("click", function () {
+        if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 8)
+          track.scrollTo({ left: 0, behavior: "smooth" });
+        else track.scrollBy({ left: getStep(), behavior: "smooth" });
+      });
 
-    track.addEventListener("scroll", function () {
-      if (rafId) return;
-      rafId = window.requestAnimationFrame(function () { rafId = null; updateCounter(); });
-    }, { passive: true });
-    track.addEventListener("foh:slider-refresh", function () { track.scrollLeft = 0; updateCounter(); });
+    track.addEventListener(
+      "scroll",
+      function () {
+        if (rafId) return;
+        rafId = window.requestAnimationFrame(function () {
+          rafId = null;
+          updateCounter();
+        });
+      },
+      { passive: true },
+    );
+    track.addEventListener("foh:slider-refresh", function () {
+      track.scrollLeft = 0;
+      updateCounter();
+    });
     window.addEventListener("resize", updateCounter);
     updateCounter();
   }
 
   function initMobileSliders() {
     [
-      { trackId: "foh-bento-grid", barId: "foh-prac-slider-bar", counterId: "foh-prac-counter", prevId: "foh-prac-prev", nextId: "foh-prac-next", itemSelector: ".foh-card" },
-      { trackId: "foh-mc-grid", barId: "foh-mc-slider-bar", counterId: "foh-mc-counter", prevId: "foh-mc-prev", nextId: "foh-mc-next", itemSelector: ".foh-mc-card" },
-      { trackId: "foh-clients-grid", barId: "foh-clients-slider-bar", counterId: "foh-clients-counter", prevId: "foh-clients-prev", nextId: "foh-clients-next", itemSelector: ".foh-client-tile" }
+      {
+        trackId: "foh-bento-grid",
+        barId: "foh-prac-slider-bar",
+        counterId: "foh-prac-counter",
+        prevId: "foh-prac-prev",
+        nextId: "foh-prac-next",
+        itemSelector: ".foh-card",
+      },
+      {
+        trackId: "foh-mc-grid",
+        barId: "foh-mc-slider-bar",
+        counterId: "foh-mc-counter",
+        prevId: "foh-mc-prev",
+        nextId: "foh-mc-next",
+        itemSelector: ".foh-mc-card",
+      },
+      {
+        trackId: "foh-clients-grid",
+        barId: "foh-clients-slider-bar",
+        counterId: "foh-clients-counter",
+        prevId: "foh-clients-prev",
+        nextId: "foh-clients-next",
+        itemSelector: ".foh-client-tile",
+      },
     ].forEach(bindHorizontalSlider);
   }
 
   /* ------------------------------------------------------------------------
-     11. Wide 320px Multi-Letter Cursor Spotlight on Footer Wordmark
+     11. Wide 320px Multi-Letter Cursor Spotlight on Footer Wordmark + Quick Inquiry
      ------------------------------------------------------------------------ */
   function initFooterSpotlight() {
+    var inquiryForm = document.getElementById("foh-footer-inquiry-form");
+    var inquiryInput = document.getElementById("foh-footer-email-input");
+    var inquiryFeedback = document.getElementById("foh-footer-inquiry-feedback");
+    if (inquiryForm && inquiryInput) {
+      inquiryForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var email = (inquiryInput.value || "").trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          if (inquiryFeedback) inquiryFeedback.textContent = "Please enter a valid work email address.";
+          inquiryInput.focus();
+          return;
+        }
+        if (inquiryFeedback) {
+          inquiryFeedback.textContent = "Prepared inquiry for " + email + " — opening consultation email.";
+        }
+        window.location.href = getConsultUrl("Advisory Updates & 2027 Training Calendar Request (" + email + ")");
+        inquiryInput.value = "";
+      });
+    }
+
     var wrap = document.getElementById("foh-footer-spotlight");
     var stage = wrap ? wrap.querySelector(".foh-footer-wordmark-stage") : null;
     if (!wrap || !stage) return;
 
-    var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var reducedMotion =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducedMotion) return;
 
     var targetX = stage.clientWidth * 0.5;
@@ -1704,7 +2108,7 @@
         smoothWheel: true,
         smoothTouch: false,
         wheelMultiplier: 1.0,
-        touchMultiplier: 1.5
+        touchMultiplier: 1.5,
       });
       window.__fohLenis = lenis;
 
@@ -1746,30 +2150,50 @@
   function initGraceChoreography(preloaderReadyPromise) {
     initSmoothLenis();
 
-    var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var reducedMotion =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducedMotion) {
       initSectionScrollAnimations();
       return;
     }
 
-    if (typeof window.gsap === "function" && typeof window.ScrollTrigger === "function") {
+    if (
+      typeof window.gsap === "function" &&
+      typeof window.ScrollTrigger === "function"
+    ) {
       var gsap = window.gsap;
       var ScrollTrigger = window.ScrollTrigger;
       gsap.registerPlugin(ScrollTrigger);
 
       preloaderReadyPromise.then(function () {
-        gsap.fromTo(".foh-hero-line-inner",
+        gsap.fromTo(
+          ".foh-hero-line-inner",
           { yPercent: 105, opacity: 0 },
-          { yPercent: 0, opacity: 1, duration: 0.78, stagger: 0.1, ease: "power3.out", clearProps: "transform,opacity" }
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 0.78,
+            stagger: 0.1,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+          },
         );
-        gsap.fromTo(".foh-hero-backdrop img",
+        gsap.fromTo(
+          ".foh-hero-backdrop img",
           { scale: 1.07 },
-          { scale: 1, duration: 1.15, ease: "power2.out", clearProps: "transform" }
+          {
+            scale: 1,
+            duration: 1.15,
+            ease: "power2.out",
+            clearProps: "transform",
+          },
         );
         ScrollTrigger.refresh();
       });
 
-      gsap.fromTo(".foh-hero-backdrop",
+      gsap.fromTo(
+        ".foh-hero-backdrop",
         { yPercent: -6 },
         {
           yPercent: 8,
@@ -1780,66 +2204,134 @@
             start: "top top",
             end: "bottom top",
             scrub: 1.15,
-            invalidateOnRefresh: true
-          }
-        }
+            invalidateOnRefresh: true,
+          },
+        },
       );
 
       gsap.to(".foh-hero-stage-top", {
         y: -12,
         ease: "none",
         force3D: true,
-        scrollTrigger: { trigger: ".foh-hero", start: "top top", end: "bottom top", scrub: 1 }
+        scrollTrigger: {
+          trigger: ".foh-hero",
+          start: "top top",
+          end: "bottom top",
+          scrub: 1,
+        },
       });
 
       gsap.to(".foh-hero-search-dock", {
         y: -8,
         ease: "none",
         force3D: true,
-        scrollTrigger: { trigger: ".foh-hero", start: "top top", end: "bottom top", scrub: 1 }
+        scrollTrigger: {
+          trigger: ".foh-hero",
+          start: "top top",
+          end: "bottom top",
+          scrub: 1,
+        },
       });
 
       gsap.to(".foh-who-frame img", {
         yPercent: -8,
         ease: "none",
-        scrollTrigger: { trigger: "#company-profile", start: "top bottom", end: "bottom top", scrub: 1 }
+        scrollTrigger: {
+          trigger: "#company-profile",
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 1,
+        },
       });
 
       gsap.to(".foh-jobs-bg", {
         yPercent: 10,
         ease: "none",
-        scrollTrigger: { trigger: "#job-opportunities", start: "top bottom", end: "bottom top", scrub: 1 }
+        scrollTrigger: {
+          trigger: "#job-opportunities",
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 1,
+        },
       });
 
-      gsap.fromTo("#testimonials .foh-reviews-layout",
+      gsap.fromTo(
+        "#testimonials .foh-reviews-layout",
         { y: 34 },
         {
           y: -22,
           ease: "none",
-          scrollTrigger: { trigger: "#testimonials", start: "top bottom", end: "bottom top", scrub: 0.9 }
-        }
+          scrollTrigger: {
+            trigger: "#testimonials",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.9,
+          },
+        },
       );
 
       var trajFill = document.getElementById("foh-traj-fill");
       var trajMarker = document.getElementById("foh-traj-marker");
       if (trajFill && trajMarker) {
-        gsap.fromTo([trajFill, trajMarker],
-          { width: function (i) { return i === 0 ? "18%" : undefined; }, left: function (i) { return i === 1 ? "18%" : undefined; } },
+        gsap.fromTo(
+          [trajFill, trajMarker],
           {
-            width: function (i) { return i === 0 ? "100%" : undefined; },
-            left: function (i) { return i === 1 ? "100%" : undefined; },
+            width: function (i) {
+              return i === 0 ? "18%" : undefined;
+            },
+            left: function (i) {
+              return i === 1 ? "18%" : undefined;
+            },
+          },
+          {
+            width: function (i) {
+              return i === 0 ? "100%" : undefined;
+            },
+            left: function (i) {
+              return i === 1 ? "100%" : undefined;
+            },
             ease: "none",
-            scrollTrigger: { trigger: "#track-record", start: "top 82%", end: "bottom 35%", scrub: 0.8 }
-          }
+            scrollTrigger: {
+              trigger: "#track-record",
+              start: "top 82%",
+              end: "bottom 35%",
+              scrub: 0.8,
+            },
+          },
         );
       }
 
       [
-        { trigger: "#masterclasses", targets: "#masterclasses .foh-mc-card", stagger: 0.08, y: 26 },
-        { trigger: "#track-record", targets: "#track-record .foh-metric", stagger: 0.07, y: 22 },
-        { trigger: "#job-opportunities", targets: "#job-opportunities .foh-job-row", stagger: 0.07, x: -18 },
-        { trigger: "#resources", targets: "#resources .foh-res-item", stagger: 0.1, y: 24 },
-        { trigger: "#clients", targets: "#clients .foh-client-tile", stagger: 0.05, y: 16 }
+        {
+          trigger: "#masterclasses",
+          targets: "#masterclasses .foh-mc-card",
+          stagger: 0.08,
+          y: 26,
+        },
+        {
+          trigger: "#track-record",
+          targets: "#track-record .foh-metric",
+          stagger: 0.07,
+          y: 22,
+        },
+        {
+          trigger: "#job-opportunities",
+          targets: "#job-opportunities .foh-job-row",
+          stagger: 0.07,
+          x: -18,
+        },
+        {
+          trigger: "#resources",
+          targets: "#resources .foh-res-item",
+          stagger: 0.1,
+          y: 24,
+        },
+        {
+          trigger: "#clients",
+          targets: "#clients .foh-client-tile",
+          stagger: 0.05,
+          y: 16,
+        },
       ].forEach(function (cfg) {
         var nodes = document.querySelectorAll(cfg.targets);
         if (!nodes.length) return;
@@ -1851,7 +2343,7 @@
           stagger: cfg.stagger,
           ease: "power2.out",
           clearProps: "transform,opacity",
-          scrollTrigger: { trigger: cfg.trigger, start: "top 84%", once: true }
+          scrollTrigger: { trigger: cfg.trigger, start: "top 84%", once: true },
         });
       });
       return;
@@ -1862,18 +2354,23 @@
 
   function initSectionScrollAnimations() {
     if (typeof window.IntersectionObserver !== "function") return;
-    var targets = Array.prototype.slice.call(document.querySelectorAll(
-      "#masterclasses .foh-mc-card, #track-record .foh-metric, #resources .foh-res-item, #clients .foh-client-tile"
-    ));
+    var targets = Array.prototype.slice.call(
+      document.querySelectorAll(
+        "#masterclasses .foh-mc-card, #track-record .foh-metric, #resources .foh-res-item, #clients .foh-client-tile",
+      ),
+    );
     if (!targets.length) return;
     document.documentElement.classList.add("foh-scroll-ready");
-    var obs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-in-view");
-        obs.unobserve(entry.target);
-      });
-    }, { threshold: 0.08 });
+    var obs = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in-view");
+          obs.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.08 },
+    );
     targets.forEach(function (el) {
       el.classList.add("foh-reveal");
       obs.observe(el);
@@ -1885,20 +2382,31 @@
     window.__fohInitialized = true;
 
     var resolvePreloader;
-    var preloaderPromise = new Promise(function (res) { resolvePreloader = res; });
+    var preloaderPromise = new Promise(function (res) {
+      resolvePreloader = res;
+    });
 
-    initPreloader(resolvePreloader);
-    initScrollEffects();
-    initMetricsCountUp();
-    initNavPopovers();
-    initDrawerNav();
-    initSearchFilter();
-    initStickyPracticesAndCascade();
-    initMobileSliders();
-    initTestimonialsCarousel();
-    initModals();
-    initFooterSpotlight();
-    initGraceChoreography(preloaderPromise);
+    var tasks = [
+      function () { initPreloader(resolvePreloader); },
+      initScrollEffects,
+      initMetricsCountUp,
+      initNavPopovers,
+      initDrawerNav,
+      initSearchFilter,
+      initStickyPracticesAndCascade,
+      initMobileSliders,
+      initTestimonialsCarousel,
+      initModals,
+      initFooterSpotlight,
+      function () { initGraceChoreography(preloaderPromise); },
+    ];
+    tasks.forEach(function (fn) {
+      try {
+        fn();
+      } catch (_err) {
+        /* Keep remaining interactive & scroll modules running cleanly */
+      }
+    });
   }
 
   if (document.readyState === "loading") {
