@@ -395,6 +395,7 @@
       var caret = document.getElementById(cfg.caretId);
       if (!dropdown || !trigger || !menu) return;
 
+      var openTimer = null;
       var closeTimer = null;
 
       function alignCaret() {
@@ -408,6 +409,7 @@
       }
 
       function closeMenu() {
+        if (openTimer) { clearTimeout(openTimer); openTimer = null; }
         if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
         menu.setAttribute("hidden", "");
         dropdown.classList.remove("is-open");
@@ -424,7 +426,15 @@
         alignCaret();
       }
 
+      function scheduleOpen() {
+        if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+        if (!menu.hasAttribute("hidden")) return;
+        if (openTimer) clearTimeout(openTimer);
+        openTimer = setTimeout(openMenu, 160);
+      }
+
       function scheduleClose() {
+        if (openTimer) { clearTimeout(openTimer); openTimer = null; }
         if (closeTimer) clearTimeout(closeTimer);
         closeTimer = setTimeout(closeMenu, 140);
       }
@@ -432,7 +442,7 @@
       var ctrl = { dropdown: dropdown, trigger: trigger, menu: menu, minWidth: cfg.minWidth, close: closeMenu, align: alignCaret };
       controllers.push(ctrl);
 
-      dropdown.addEventListener("mouseenter", openMenu);
+      dropdown.addEventListener("mouseenter", scheduleOpen);
       dropdown.addEventListener("mouseleave", scheduleClose);
 
       trigger.addEventListener("click", function (e) {
@@ -1233,7 +1243,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. Sticky HR Tools Preview Switcher + Interactive Goal Cascade
+     8. Sticky HR Tools Dual-Buffer Crossfade Switcher + Interactive Cascade
      ------------------------------------------------------------------------ */
   function initStickyPracticesAndCascade() {
     var cascadeSteps = Array.prototype.slice.call(document.querySelectorAll(".foh-cascade-step"));
@@ -1247,26 +1257,87 @@
       step.addEventListener("click", activate);
     });
 
-    var previewImg = document.getElementById("foh-tools-preview-img");
+    var imgA = document.getElementById("foh-tools-img-a");
+    var imgB = document.getElementById("foh-tools-img-b");
     var previewTitle = document.getElementById("foh-tools-preview-title");
     var previewBadge = document.getElementById("foh-tools-index-badge");
+    var previewCta = document.getElementById("foh-tools-preview-cta");
+    var stepDots = Array.prototype.slice.call(document.querySelectorAll(".foh-tools-dot[data-step-target]"));
     var cards = Array.prototype.slice.call(document.querySelectorAll("#foh-bento-grid .foh-card"));
     if (!cards.length) return;
 
+    var activeBuffer = "a";
+    var currentServiceId = cards[0].getAttribute("data-service-id") || "";
+    var swapToken = 0;
+
+    function crossfadeTo(resolvedUrl) {
+      if (!imgA || !imgB || !resolvedUrl) return;
+      var currentImg = activeBuffer === "a" ? imgA : imgB;
+      var nextImg = activeBuffer === "a" ? imgB : imgA;
+      if (currentImg.getAttribute("src") === resolvedUrl) return;
+
+      swapToken += 1;
+      var token = swapToken;
+
+      function commitSwap() {
+        if (token !== swapToken) return;
+        currentImg.classList.remove("is-active");
+        nextImg.classList.add("is-active");
+        activeBuffer = activeBuffer === "a" ? "b" : "a";
+      }
+
+      nextImg.onload = commitSwap;
+      nextImg.onerror = commitSwap;
+      nextImg.setAttribute("src", resolvedUrl);
+      if (nextImg.complete && nextImg.naturalWidth > 0) {
+        commitSwap();
+      }
+    }
+
     function activateCard(card) {
+      var serviceId = card.getAttribute("data-service-id") || "";
       cards.forEach(function (c) { c.classList.remove("is-focus-card"); });
       card.classList.add("is-focus-card");
-      var img = card.getAttribute("data-preview-img");
+
+      stepDots.forEach(function (dot) {
+        if (dot.getAttribute("data-step-target") === serviceId) dot.classList.add("is-active");
+        else dot.classList.remove("is-active");
+      });
+
+      if (previewCta && serviceId) {
+        previewCta.setAttribute("data-open-service", serviceId);
+      }
+
       var title = card.getAttribute("data-preview-title");
       var idx = card.getAttribute("data-index");
-      if (previewImg && img) previewImg.setAttribute("src", resolveMediaUrl(img));
       if (previewTitle && title) previewTitle.textContent = title;
       if (previewBadge && idx) previewBadge.textContent = idx;
+
+      if (serviceId !== currentServiceId) {
+        currentServiceId = serviceId;
+        var img = card.getAttribute("data-preview-img");
+        if (img) crossfadeTo(resolveMediaUrl(img));
+      }
     }
 
     cards.forEach(function (card) {
       card.addEventListener("mouseenter", function () { activateCard(card); });
       card.addEventListener("focusin", function () { activateCard(card); });
+    });
+
+    stepDots.forEach(function (dot) {
+      dot.addEventListener("click", function () {
+        var targetId = dot.getAttribute("data-step-target");
+        var match = cards.find(function (c) { return c.getAttribute("data-service-id") === targetId; });
+        if (match) {
+          activateCard(match);
+          if (window.innerWidth < 992) {
+            match.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
+          } else {
+            smoothScrollToTarget(match, -120);
+          }
+        }
+      });
     });
 
     if ("IntersectionObserver" in window && window.innerWidth >= 992) {
@@ -1276,7 +1347,7 @@
             activateCard(entry.target);
           }
         });
-      }, { rootMargin: "-35% 0px -45% 0px", threshold: 0.05 });
+      }, { rootMargin: "-32% 0px -46% 0px", threshold: 0.08 });
 
       cards.forEach(function (c) { obs.observe(c); });
     }
@@ -1418,24 +1489,89 @@
   }
 
   /* ------------------------------------------------------------------------
-     11. GSAP + ScrollTrigger + Lenis Choreography (With Graceful Fallback)
+     11. Wide 320px Multi-Letter Cursor Spotlight on Footer Wordmark
+     ------------------------------------------------------------------------ */
+  function initFooterSpotlight() {
+    var wrap = document.getElementById("foh-footer-spotlight");
+    var stage = wrap ? wrap.querySelector(".foh-footer-wordmark-stage") : null;
+    if (!wrap || !stage) return;
+
+    var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) return;
+
+    var targetX = stage.clientWidth * 0.5;
+    var targetY = stage.clientHeight * 0.5;
+    var curX = targetX;
+    var curY = targetY;
+    var rafActive = false;
+
+    function tick() {
+      curX += (targetX - curX) * 0.16;
+      curY += (targetY - curY) * 0.16;
+      stage.style.setProperty("--foh-mx", curX.toFixed(1) + "px");
+      stage.style.setProperty("--foh-my", curY.toFixed(1) + "px");
+      if (Math.abs(targetX - curX) > 0.4 || Math.abs(targetY - curY) > 0.4) {
+        window.requestAnimationFrame(tick);
+      } else {
+        rafActive = false;
+      }
+    }
+
+    function updateCoords(e) {
+      var rect = stage.getBoundingClientRect();
+      targetX = e.clientX - rect.left;
+      targetY = e.clientY - rect.top;
+      if (!rafActive) {
+        rafActive = true;
+        window.requestAnimationFrame(tick);
+      }
+    }
+
+    wrap.addEventListener("mouseenter", function (e) {
+      wrap.classList.add("is-glowing");
+      updateCoords(e);
+    });
+    wrap.addEventListener("mousemove", updateCoords);
+    wrap.addEventListener("mouseleave", function () {
+      wrap.classList.remove("is-glowing");
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     12. GSAP + ScrollTrigger + Lenis 1.3 RAF Choreography
      ------------------------------------------------------------------------ */
   function initGraceChoreography(preloaderReadyPromise) {
     var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducedMotion) return;
 
+    var lenis = null;
     if (typeof window.Lenis === "function") {
       try {
-        var lenis = new window.Lenis({ duration: 1.05, smoothWheel: true });
+        lenis = new window.Lenis({
+          duration: 1.3,
+          easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+          direction: "vertical",
+          smooth: true,
+          smoothWheel: true,
+          smoothTouch: false,
+          wheelMultiplier: 1.05
+        });
         window.__fohLenis = lenis;
+
         if (window.gsap && window.ScrollTrigger) {
           lenis.on("scroll", window.ScrollTrigger.update);
-          window.gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
-          window.gsap.ticker.lagSmoothing(0);
-        } else {
-          function raf(time) { lenis.raf(time); window.requestAnimationFrame(raf); }
+        }
+
+        function raf(time) {
+          lenis.raf(time);
           window.requestAnimationFrame(raf);
         }
+        window.requestAnimationFrame(raf);
+
+        window.addEventListener("load", function () {
+          if (lenis) lenis.resize();
+          if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+        });
       } catch (_err) { /* fallback to native scroll */ }
     }
 
@@ -1472,6 +1608,15 @@
         ease: "none",
         scrollTrigger: { trigger: "#job-opportunities", start: "top bottom", end: "bottom top", scrub: 1 }
       });
+
+      gsap.fromTo("#testimonials .foh-reviews-layout",
+        { y: 34 },
+        {
+          y: -22,
+          ease: "none",
+          scrollTrigger: { trigger: "#testimonials", start: "top bottom", end: "bottom top", scrub: 0.9 }
+        }
+      );
 
       var trajFill = document.getElementById("foh-traj-fill");
       var trajMarker = document.getElementById("foh-traj-marker");
@@ -1550,6 +1695,7 @@
     initMobileSliders();
     initTestimonialsCarousel();
     initModals();
+    initFooterSpotlight();
     initGraceChoreography(preloaderPromise);
   }
 
