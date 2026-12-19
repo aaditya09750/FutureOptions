@@ -393,7 +393,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     1. Architectural 4-Curtain Preloader & Two-Stage Resource-Synced Exit
+     1. Luminous Swiss Preloader & Resource-Synced Exit
      ------------------------------------------------------------------------ */
   function initPreloader(onFinish) {
     var el = document.getElementById("foh-preloader");
@@ -423,7 +423,7 @@
     }
 
     var startTime = null;
-    var minDuration = 620;
+    var minDuration = 600;
     var exiting = false;
     var resourcesReady = false;
     var heroFinished = false;
@@ -455,14 +455,13 @@
     });
     window.setTimeout(function () {
       resourcesReady = true;
-    }, 900);
+    }, 880);
 
     function beginExit() {
       if (exiting) return;
       exiting = true;
       if (pctEl) pctEl.textContent = "100%";
-      if (fillEl) fillEl.style.width = "100%";
-      el.classList.add("is-ready");
+      if (fillEl) fillEl.style.transform = "scaleX(1)";
       if (statusTextEl && statusTextEl.getAttribute("data-ready-text")) {
         statusTextEl.textContent = statusTextEl.getAttribute("data-ready-text");
       }
@@ -472,13 +471,13 @@
         window.setTimeout(function () {
           el.classList.add("is-done");
           if (typeof onFinish === "function") {
-            window.setTimeout(onFinish, 160);
+            window.setTimeout(onFinish, 150);
           }
           window.setTimeout(function () {
             el.classList.add("is-skipped");
-          }, 920);
-        }, 210);
-      }, 110);
+          }, 820);
+        }, 190);
+      }, 90);
     }
 
     function step(ts) {
@@ -492,7 +491,7 @@
         : Math.min(88, Math.round(eased * 88));
 
       if (pctEl) pctEl.textContent = val + "%";
-      if (fillEl) fillEl.style.width = val + "%";
+      if (fillEl) fillEl.style.transform = "scaleX(" + (val / 100).toFixed(3) + ")";
 
       if (resourcesReady && p >= 1) {
         beginExit();
