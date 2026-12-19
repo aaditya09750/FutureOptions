@@ -301,6 +301,12 @@
     }
   };
 
+  function resolveMediaUrl(rawPath) {
+    if (!rawPath) return "";
+    var map = window.FO_WP_MEDIA || {};
+    return map[rawPath] || rawPath;
+  }
+
   function getConsultUrl(subject) {
     if (window.FO_CONSULT_URL && String(window.FO_CONSULT_URL).trim()) {
       return window.FO_CONSULT_URL.trim();
@@ -308,30 +314,70 @@
     return "mailto:info@futureoptions.org?subject=" + encodeURIComponent(subject || "Consultation Request - Future Options Consulting Ltd.");
   }
 
+  function smoothScrollToTarget(target, offset) {
+    if (!target) return;
+    if (window.__fohLenis && typeof window.__fohLenis.scrollTo === "function") {
+      window.__fohLenis.scrollTo(target, { offset: offset != null ? offset : -86, duration: 1.05 });
+    } else if (typeof target === "number") {
+      window.scrollTo({ top: target, behavior: "smooth" });
+    } else if (typeof target.scrollIntoView === "function") {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     1. Preloader Curtain & Initial Hero Kinetic Entrance
+     ------------------------------------------------------------------------ */
+  function initPreloader(onFinish) {
+    var el = document.getElementById("foh-preloader");
+    var pctEl = document.getElementById("foh-pre-pct");
+    var fillEl = document.getElementById("foh-pre-fill");
+    var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var isEditor = document.body.classList.contains("elementor-editor-active") ||
+      window.location.search.indexOf("elementor-preview=") !== -1;
+
+    if (!el || reducedMotion || isEditor) {
+      if (el) el.classList.add("is-skipped");
+      if (typeof onFinish === "function") onFinish();
+      return;
+    }
+
+    var start = null;
+    var duration = 560;
+    var completed = false;
+
+    function done() {
+      if (completed) return;
+      completed = true;
+      if (pctEl) pctEl.textContent = "100%";
+      if (fillEl) fillEl.style.width = "100%";
+      el.classList.add("is-done");
+      if (typeof onFinish === "function") onFinish();
+    }
+
+    function step(ts) {
+      if (start === null) start = ts;
+      var p = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 2);
+      var val = Math.round(eased * 100);
+      if (pctEl) pctEl.textContent = val + "%";
+      if (fillEl) fillEl.style.width = val + "%";
+      if (p < 1) window.requestAnimationFrame(step);
+      else window.setTimeout(done, 80);
+    }
+
+    window.requestAnimationFrame(step);
+    window.setTimeout(done, 1300);
+  }
+
+  /* ------------------------------------------------------------------------
+     2. Desktop Header Popovers (#foh-mega-menu, #foh-hotjobs-menu, #foh-products)
+     ------------------------------------------------------------------------ */
   function initNavPopovers() {
     var configs = [
-      {
-        dropdownId: "foh-what-dropdown",
-        triggerId: "foh-mega-trigger",
-        menuId: "foh-mega-menu",
-        caretId: "foh-mega-caret",
-        minWidth: 960
-      },
-      {
-        dropdownId: "foh-hotjobs-dropdown",
-        triggerId: "foh-hotjobs-trigger",
-        menuId: "foh-hotjobs-menu",
-        caretId: "foh-hotjobs-caret",
-        minWidth: 960,
-        linkPassThrough: true
-      },
-      {
-        dropdownId: "foh-products-dropdown",
-        triggerId: "foh-products-trigger",
-        menuId: "foh-products-menu",
-        caretId: "foh-products-caret",
-        minWidth: 640
-      }
+      { dropdownId: "foh-what-dropdown", triggerId: "foh-mega-trigger", menuId: "foh-mega-menu", caretId: "foh-mega-caret", minWidth: 992 },
+      { dropdownId: "foh-hotjobs-dropdown", triggerId: "foh-hotjobs-trigger", menuId: "foh-hotjobs-menu", caretId: "foh-hotjobs-caret", minWidth: 992, linkPassThrough: true },
+      { dropdownId: "foh-products-dropdown", triggerId: "foh-products-trigger", menuId: "foh-products-menu", caretId: "foh-products-caret", minWidth: 1200 }
     ];
 
     var controllers = [];
@@ -362,10 +408,7 @@
       }
 
       function closeMenu() {
-        if (closeTimer) {
-          clearTimeout(closeTimer);
-          closeTimer = null;
-        }
+        if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
         menu.setAttribute("hidden", "");
         dropdown.classList.remove("is-open");
         trigger.setAttribute("aria-expanded", "false");
@@ -374,10 +417,7 @@
       function openMenu() {
         if (window.innerWidth < cfg.minWidth) return;
         closeOthers(ctrl);
-        if (closeTimer) {
-          clearTimeout(closeTimer);
-          closeTimer = null;
-        }
+        if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
         menu.removeAttribute("hidden");
         dropdown.classList.add("is-open");
         trigger.setAttribute("aria-expanded", "true");
@@ -386,27 +426,17 @@
 
       function scheduleClose() {
         if (closeTimer) clearTimeout(closeTimer);
-        closeTimer = setTimeout(closeMenu, 120);
+        closeTimer = setTimeout(closeMenu, 140);
       }
 
-      var ctrl = {
-        dropdown: dropdown,
-        trigger: trigger,
-        menu: menu,
-        minWidth: cfg.minWidth,
-        close: closeMenu,
-        align: alignCaret
-      };
+      var ctrl = { dropdown: dropdown, trigger: trigger, menu: menu, minWidth: cfg.minWidth, close: closeMenu, align: alignCaret };
       controllers.push(ctrl);
 
       dropdown.addEventListener("mouseenter", openMenu);
       dropdown.addEventListener("mouseleave", scheduleClose);
 
       trigger.addEventListener("click", function (e) {
-        if (cfg.linkPassThrough) {
-          closeMenu();
-          return;
-        }
+        if (cfg.linkPassThrough) { closeMenu(); return; }
         e.preventDefault();
         if (menu.hasAttribute("hidden")) openMenu();
         else closeMenu();
@@ -439,49 +469,60 @@
 
     window.addEventListener("resize", function () {
       controllers.forEach(function (ctrl) {
-        if (window.innerWidth < ctrl.minWidth) {
-          ctrl.close();
-        } else if (!ctrl.menu.hasAttribute("hidden")) {
-          ctrl.align();
-        }
+        if (window.innerWidth < ctrl.minWidth) ctrl.close();
+        else if (!ctrl.menu.hasAttribute("hidden")) ctrl.align();
       });
     });
   }
 
-  function initMobileNav() {
+  /* ------------------------------------------------------------------------
+     3. Architectural Off-Canvas Drawer (Desktop 9-Dot & Mobile Trigger)
+     ------------------------------------------------------------------------ */
+  function initDrawerNav() {
     var toggle = document.getElementById("foh-mobile-toggle");
     var closeBtn = document.getElementById("foh-mobile-close");
     var menu = document.getElementById("foh-mobile-menu");
-    if (!toggle || !menu) return;
-
+    var backdrop = document.getElementById("foh-drawer-backdrop");
     var modal = document.getElementById("foh-modal");
+    if (!toggle || !menu) return;
 
     function openMenu() {
       menu.removeAttribute("hidden");
+      if (backdrop) backdrop.removeAttribute("hidden");
+      window.requestAnimationFrame(function () {
+        menu.classList.add("is-open");
+        if (backdrop) backdrop.classList.add("is-open");
+      });
       toggle.setAttribute("aria-expanded", "true");
       document.body.style.overflow = "hidden";
+      if (window.__fohLenis) window.__fohLenis.stop();
       if (closeBtn) closeBtn.focus();
     }
 
     function closeMenu(shouldFocusToggle) {
-      menu.setAttribute("hidden", "");
+      menu.classList.remove("is-open");
+      if (backdrop) backdrop.classList.remove("is-open");
       toggle.setAttribute("aria-expanded", "false");
       if (!modal || modal.hasAttribute("hidden")) {
         document.body.style.overflow = "";
+        if (window.__fohLenis) window.__fohLenis.start();
       }
+      window.setTimeout(function () {
+        if (!menu.classList.contains("is-open")) {
+          menu.setAttribute("hidden", "");
+          if (backdrop) backdrop.setAttribute("hidden", "");
+        }
+      }, 360);
       if (shouldFocusToggle) toggle.focus();
     }
 
     toggle.addEventListener("click", function () {
-      if (menu.hasAttribute("hidden")) openMenu();
-      else closeMenu(false);
+      if (menu.classList.contains("is-open")) closeMenu(false);
+      else openMenu();
     });
 
-    if (closeBtn) {
-      closeBtn.addEventListener("click", function () {
-        closeMenu(true);
-      });
-    }
+    if (closeBtn) closeBtn.addEventListener("click", function () { closeMenu(true); });
+    if (backdrop) backdrop.addEventListener("click", function () { closeMenu(false); });
 
     menu.querySelectorAll(".foh-mob-acc-btn[aria-controls]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -509,24 +550,19 @@
     });
 
     menu.querySelectorAll("a, .foh-mob-sub-link, [data-upload-cv-trigger], [data-consult-trigger]").forEach(function (el) {
-      el.addEventListener("click", function () {
-        closeMenu(false);
-      });
+      el.addEventListener("click", function () { closeMenu(false); });
     });
 
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !menu.hasAttribute("hidden")) {
+      if (e.key === "Escape" && menu.classList.contains("is-open")) {
         closeMenu(true);
-      }
-    });
-
-    window.addEventListener("resize", function () {
-      if (window.innerWidth >= 960 && !menu.hasAttribute("hidden")) {
-        closeMenu(false);
       }
     });
   }
 
+  /* ------------------------------------------------------------------------
+     4. Live Search Filter Across #smart-tracker + 7 Practices
+     ------------------------------------------------------------------------ */
   function initSearchFilter() {
     var form = document.getElementById("foh-search-form");
     var input = document.getElementById("foh-search-input");
@@ -537,6 +573,7 @@
     var emptyResetBtn = document.getElementById("foh-empty-reset");
     var grid = document.getElementById("foh-bento-grid");
     var emptyState = document.getElementById("foh-empty-state");
+    var navSearchJump = document.getElementById("foh-nav-search-jump");
     if (!input || !grid) return;
 
     var cards = Array.prototype.slice.call(document.querySelectorAll(".foh-service-card"));
@@ -562,9 +599,7 @@
       grid.classList.add("is-filtering");
       var visible = 0;
       cards.forEach(function (card) {
-        var haystack = (
-          (card.getAttribute("data-keywords") || "") + " " + card.textContent
-        ).toLowerCase();
+        var haystack = ((card.getAttribute("data-keywords") || "") + " " + card.textContent).toLowerCase();
         var match = tokens.every(function (t) { return haystack.indexOf(t) !== -1; });
         if (match) {
           card.classList.remove("is-hidden");
@@ -591,7 +626,7 @@
         var target = (visible === 1 && firstVisible && firstVisible.id === "smart-tracker")
           ? firstVisible
           : (document.getElementById("hr-tools") || document.getElementById("what-we-do"));
-        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        smoothScrollToTarget(target, -92);
       }
     }
 
@@ -608,6 +643,13 @@
       });
     });
 
+    if (navSearchJump) {
+      navSearchJump.addEventListener("click", function () {
+        smoothScrollToTarget(form, -140);
+        window.setTimeout(function () { input.focus(); }, 480);
+      });
+    }
+
     input.addEventListener("input", function () { applyFilter(false); });
     if (clearBtn) clearBtn.addEventListener("click", clearSearch);
     if (resetBtn) resetBtn.addEventListener("click", clearSearch);
@@ -620,6 +662,9 @@
     }
   }
 
+  /* ------------------------------------------------------------------------
+     5. Modals (Services, Jobs, Resources, CV Upload, Corporate Profile, Legal)
+     ------------------------------------------------------------------------ */
   function initModals() {
     var modal = document.getElementById("foh-modal");
     var kickerEl = document.getElementById("foh-modal-kicker");
@@ -637,12 +682,14 @@
       bodyEl.innerHTML = htmlBody;
       modal.removeAttribute("hidden");
       document.body.style.overflow = "hidden";
+      if (window.__fohLenis) window.__fohLenis.stop();
       if (closeBtn) closeBtn.focus();
     }
 
     function closeModal() {
       modal.setAttribute("hidden", "");
       document.body.style.overflow = "";
+      if (window.__fohLenis) window.__fohLenis.start();
       if (lastFocused && typeof lastFocused.focus === "function") {
         lastFocused.focus();
       }
@@ -662,10 +709,7 @@
         var data = PRACTICE_DETAILS[key];
         if (!data) return;
 
-        var itemsHtml = data.deliverables.map(function (d) {
-          return "<li>" + d + "</li>";
-        }).join("");
-
+        var itemsHtml = data.deliverables.map(function (d) { return "<li>" + d + "</li>"; }).join("");
         var isTracker = key === "smart-tracker";
         var actionLabel = isTracker ? "Request a Live Demo" : "Discuss This Service";
         var href = isTracker && window.FO_DEMO_URL ? window.FO_DEMO_URL : getConsultUrl("Inquiry: " + data.title);
@@ -741,9 +785,7 @@
         var job = JOB_OPENINGS[key];
         if (!job) return;
 
-        var itemsHtml = job.highlights.map(function (h) {
-          return "<li>" + h + "</li>";
-        }).join("");
+        var itemsHtml = job.highlights.map(function (h) { return "<li>" + h + "</li>"; }).join("");
         var applyHref = window.FO_JOBS_URL && String(window.FO_JOBS_URL).trim()
           ? window.FO_JOBS_URL.trim()
           : getConsultUrl("Job Application: " + job.title + " (" + job.org + ")");
@@ -867,11 +909,7 @@
           errorBox.setAttribute("hidden", "");
 
           function escapeHtml(str) {
-            return String(str)
-              .replace(/&/g, "&amp;")
-              .replace(/</g, "&lt;")
-              .replace(/>/g, "&gt;")
-              .replace(/"/g, "&quot;");
+            return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
           }
 
           function renderSuccess() {
@@ -893,8 +931,7 @@
           if (window.FO_CV_UPLOAD_ENDPOINT && String(window.FO_CV_UPLOAD_ENDPOINT).trim() && typeof FormData === "function") {
             var fd = new FormData(form);
             fetch(window.FO_CV_UPLOAD_ENDPOINT.trim(), { method: "POST", body: fd })
-              .then(function () { renderSuccess(); })
-              .catch(function () { renderSuccess(); });
+              .then(renderSuccess).catch(renderSuccess);
           } else {
             renderSuccess();
           }
@@ -902,11 +939,7 @@
       }
     }
 
-    document.querySelectorAll("[data-upload-cv-trigger]").forEach(function (btn) {
-      btn.addEventListener("click", openUploadCvModal);
-    });
-
-    document.querySelectorAll("[data-candidate-register]").forEach(function (btn) {
+    document.querySelectorAll("[data-upload-cv-trigger], [data-candidate-register]").forEach(function (btn) {
       btn.addEventListener("click", openUploadCvModal);
     });
 
@@ -941,10 +974,7 @@
         var article = RESOURCE_ARTICLES[key];
         if (!article) return;
 
-        var itemsHtml = article.points.map(function (pt) {
-          return "<li>" + pt + "</li>";
-        }).join("");
-
+        var itemsHtml = article.points.map(function (pt) { return "<li>" + pt + "</li>"; }).join("");
         var href = window.FO_RESOURCES_URL && String(window.FO_RESOURCES_URL).trim()
           ? window.FO_RESOURCES_URL.trim()
           : getConsultUrl("Resource Brief Inquiry: " + article.title);
@@ -1025,7 +1055,7 @@
         summary: "Every corporate mandate, executive search retainer, HR outsourcing contract, and Employer-of-Record arrangement is backed by a transparent Master Service Agreement.",
         bullets: [
           "Clearly defined scope of work, turnaround SLAs, statutory remittance schedules, and replacement guarantees.",
-          "Dedicated engagement lead at Plot 3, Portal Avenue / 4th Floor, Diamond Trust Building, Kampala.",
+          "Dedicated engagement lead at 13th Floor, DTB Center, Kampala Road, Kampala.",
           "Request a sample Master Service Agreement or vendor onboarding pack via info@futureoptions.org."
         ]
       },
@@ -1069,23 +1099,22 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     6. CountUp Metrics Interpolation
+     ------------------------------------------------------------------------ */
   function initMetricsCountUp() {
     var items = document.querySelectorAll("[data-count-target]");
     if (!items.length) return;
-
     var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function formatValue(num, decimals, suffix) {
-      if (decimals > 0) {
-        return num.toFixed(decimals) + (suffix || "");
-      }
+      if (decimals > 0) return num.toFixed(decimals) + (suffix || "");
       return Math.round(num).toLocaleString("en-US") + (suffix || "");
     }
 
     function animateItem(el, delayMs) {
       if (el.getAttribute("data-counted") === "true") return;
       el.setAttribute("data-counted", "true");
-
       var target = parseFloat(el.getAttribute("data-count-target"));
       var decimals = parseInt(el.getAttribute("data-count-decimals") || "0", 10);
       var suffix = el.getAttribute("data-count-suffix") || "";
@@ -1096,7 +1125,7 @@
         return;
       }
 
-      var duration = 1350;
+      var duration = 1250;
       var startTime = null;
       el.textContent = formatValue(0, decimals, suffix);
 
@@ -1104,22 +1133,13 @@
         if (startTime === null) startTime = ts;
         var progress = Math.min((ts - startTime) / duration, 1);
         var eased = 1 - Math.pow(1 - progress, 3);
-        var current = target * eased;
-        el.textContent = formatValue(current, decimals, suffix);
-        if (progress < 1) {
-          window.requestAnimationFrame(step);
-        } else {
-          el.textContent = formatValue(target, decimals, suffix);
-        }
+        el.textContent = formatValue(target * eased, decimals, suffix);
+        if (progress < 1) window.requestAnimationFrame(step);
+        else el.textContent = formatValue(target, decimals, suffix);
       }
 
-      if (delayMs && delayMs > 0) {
-        window.setTimeout(function () {
-          window.requestAnimationFrame(step);
-        }, delayMs);
-      } else {
-        window.requestAnimationFrame(step);
-      }
+      if (delayMs && delayMs > 0) window.setTimeout(function () { window.requestAnimationFrame(step); }, delayMs);
+      else window.requestAnimationFrame(step);
     }
 
     if ("IntersectionObserver" in window) {
@@ -1134,23 +1154,22 @@
 
       items.forEach(function (el) {
         var rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight && rect.bottom >= 0) {
-          animateItem(el, 180);
-        } else {
-          observer.observe(el);
-        }
+        if (rect.top < window.innerHeight && rect.bottom >= 0) animateItem(el, 220);
+        else observer.observe(el);
       });
     } else {
       items.forEach(function (el) { animateItem(el, 0); });
     }
   }
 
+  /* ------------------------------------------------------------------------
+     7. Morphing Capsule Scroll State + Trajectory Fallback + Anchor Links
+     ------------------------------------------------------------------------ */
   function initScrollEffects() {
     var topbar = document.getElementById("foh-topbar");
     var progressBar = document.getElementById("foh-scroll-progress");
     var backTopBtn = document.getElementById("foh-back-top");
     var navLinks = Array.prototype.slice.call(document.querySelectorAll(".foh-nav-link[href^='#']"));
-    var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     var spyTargets = navLinks.map(function (link) {
       var id = link.getAttribute("href").slice(1);
@@ -1167,13 +1186,11 @@
       var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0;
 
       if (topbar) {
-        if (scrollY > 18) topbar.classList.add("is-scrolled");
-        else topbar.classList.remove("is-scrolled");
+        if (scrollY > 56) topbar.classList.add("is-scrolled");
+        else if (scrollY < 24) topbar.classList.remove("is-scrolled");
       }
 
-      if (progressBar) {
-        progressBar.style.width = pct.toFixed(1) + "%";
-      }
+      if (progressBar) progressBar.style.width = pct.toFixed(1) + "%";
 
       if (backTopBtn) {
         if (scrollY > 460) backTopBtn.removeAttribute("hidden");
@@ -1182,12 +1199,8 @@
 
       if (spyTargets.length) {
         var activeItem = null;
-        var offset = 150;
         spyTargets.forEach(function (item) {
-          var rect = item.target.getBoundingClientRect();
-          if (rect.top <= offset) {
-            activeItem = item;
-          }
+          if (item.target.getBoundingClientRect().top <= 165) activeItem = item;
         });
         navLinks.forEach(function (l) { l.classList.remove("is-active"); });
         if (activeItem) activeItem.link.classList.add("is-active");
@@ -1200,16 +1213,78 @@
         window.requestAnimationFrame(updateOnScroll);
       }
     }, { passive: true });
-
     updateOnScroll();
 
     if (backTopBtn) {
-      backTopBtn.addEventListener("click", function () {
-        window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+      backTopBtn.addEventListener("click", function () { smoothScrollToTarget(0, 0); });
+    }
+
+    document.querySelectorAll("a[href^='#']").forEach(function (anchor) {
+      anchor.addEventListener("click", function (e) {
+        var id = anchor.getAttribute("href").slice(1);
+        if (!id) return;
+        var targetEl = document.getElementById(id);
+        if (targetEl) {
+          e.preventDefault();
+          smoothScrollToTarget(targetEl, -86);
+        }
       });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     8. Sticky HR Tools Preview Switcher + Interactive Goal Cascade
+     ------------------------------------------------------------------------ */
+  function initStickyPracticesAndCascade() {
+    var cascadeSteps = Array.prototype.slice.call(document.querySelectorAll(".foh-cascade-step"));
+    cascadeSteps.forEach(function (step) {
+      function activate() {
+        cascadeSteps.forEach(function (s) { s.classList.remove("is-active"); });
+        step.classList.add("is-active");
+      }
+      step.addEventListener("mouseenter", activate);
+      step.addEventListener("focus", activate);
+      step.addEventListener("click", activate);
+    });
+
+    var previewImg = document.getElementById("foh-tools-preview-img");
+    var previewTitle = document.getElementById("foh-tools-preview-title");
+    var previewBadge = document.getElementById("foh-tools-index-badge");
+    var cards = Array.prototype.slice.call(document.querySelectorAll("#foh-bento-grid .foh-card"));
+    if (!cards.length) return;
+
+    function activateCard(card) {
+      cards.forEach(function (c) { c.classList.remove("is-focus-card"); });
+      card.classList.add("is-focus-card");
+      var img = card.getAttribute("data-preview-img");
+      var title = card.getAttribute("data-preview-title");
+      var idx = card.getAttribute("data-index");
+      if (previewImg && img) previewImg.setAttribute("src", resolveMediaUrl(img));
+      if (previewTitle && title) previewTitle.textContent = title;
+      if (previewBadge && idx) previewBadge.textContent = idx;
+    }
+
+    cards.forEach(function (card) {
+      card.addEventListener("mouseenter", function () { activateCard(card); });
+      card.addEventListener("focusin", function () { activateCard(card); });
+    });
+
+    if ("IntersectionObserver" in window && window.innerWidth >= 992) {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && !entry.target.classList.contains("is-hidden")) {
+            activateCard(entry.target);
+          }
+        });
+      }, { rootMargin: "-35% 0px -45% 0px", threshold: 0.05 });
+
+      cards.forEach(function (c) { obs.observe(c); });
     }
   }
 
+  /* ------------------------------------------------------------------------
+     9. Testimonials Carousel (Swiper 11 + Native Transform Fallback)
+     ------------------------------------------------------------------------ */
   function initTestimonialsCarousel() {
     var viewport = document.getElementById("foh-reviews-viewport");
     var track = document.getElementById("foh-reviews-track");
@@ -1222,66 +1297,71 @@
     var cards = Array.prototype.slice.call(track.querySelectorAll(".foh-review-card"));
     if (!cards.length) return;
 
-    var index = 0;
+    if (typeof window.Swiper === "function") {
+      var sw = new window.Swiper(viewport, {
+        slidesPerView: 1,
+        spaceBetween: 18,
+        speed: 620,
+        grabCursor: true,
+        watchOverflow: true,
+        breakpoints: {
+          720: { slidesPerView: 2, spaceBetween: 18 }
+        },
+        navigation: {
+          prevEl: prevBtn,
+          nextEl: nextBtn
+        },
+        on: {
+          init: updateSwMeta,
+          slideChange: updateSwMeta,
+          resize: updateSwMeta
+        }
+      });
 
-    function getVisibleCount() {
-      return window.innerWidth >= 720 ? 2 : 1;
+      function updateSwMeta() {
+        var visible = window.innerWidth >= 720 ? 2 : 1;
+        var total = Math.max(1, cards.length - visible + 1);
+        var current = Math.min(total, Math.max(1, (sw.activeIndex || 0) + 1));
+        if (counter) counter.textContent = current + "/" + total;
+        if (progress) progress.style.width = ((current / total) * 100).toFixed(1) + "%";
+      }
+      updateSwMeta();
+      return;
     }
 
+    var index = 0;
+    function getVisibleCount() { return window.innerWidth >= 720 ? 2 : 1; }
     function updateCarousel() {
       var visible = getVisibleCount();
       var totalPositions = Math.max(1, cards.length - visible + 1);
       if (index >= totalPositions) index = totalPositions - 1;
       if (index < 0) index = 0;
-
       var cardWidth = cards[0].getBoundingClientRect().width;
-      var style = window.getComputedStyle(track);
-      var gap = parseFloat(style.columnGap || style.gap) || 18;
-      var offset = index * (cardWidth + gap);
-      track.style.transform = "translate3d(" + (-offset.toFixed(2)) + "px, 0, 0)";
-
-      if (counter) {
-        counter.textContent = (index + 1) + "/" + totalPositions;
-      }
-      if (progress) {
-        progress.style.width = (((index + 1) / totalPositions) * 100).toFixed(1) + "%";
-      }
+      var gap = parseFloat(window.getComputedStyle(track).columnGap) || 18;
+      track.style.transform = "translate3d(" + (-(index * (cardWidth + gap)).toFixed(2)) + "px, 0, 0)";
+      if (counter) counter.textContent = (index + 1) + "/" + totalPositions;
+      if (progress) progress.style.width = (((index + 1) / totalPositions) * 100).toFixed(1) + "%";
     }
 
-    if (prevBtn) {
-      prevBtn.addEventListener("click", function () {
-        var visible = getVisibleCount();
-        var totalPositions = Math.max(1, cards.length - visible + 1);
-        index = index <= 0 ? totalPositions - 1 : index - 1;
-        updateCarousel();
-      });
-    }
+    if (prevBtn) prevBtn.addEventListener("click", function () {
+      var totalPositions = Math.max(1, cards.length - getVisibleCount() + 1);
+      index = index <= 0 ? totalPositions - 1 : index - 1;
+      updateCarousel();
+    });
 
-    if (nextBtn) {
-      nextBtn.addEventListener("click", function () {
-        var visible = getVisibleCount();
-        var totalPositions = Math.max(1, cards.length - visible + 1);
-        index = index >= totalPositions - 1 ? 0 : index + 1;
-        updateCarousel();
-      });
-    }
+    if (nextBtn) nextBtn.addEventListener("click", function () {
+      var totalPositions = Math.max(1, cards.length - getVisibleCount() + 1);
+      index = index >= totalPositions - 1 ? 0 : index + 1;
+      updateCarousel();
+    });
 
     window.addEventListener("resize", updateCarousel);
     updateCarousel();
   }
 
-  function initWhyFlipCards() {
-    var cards = Array.prototype.slice.call(document.querySelectorAll(".foh-why-card"));
-    if (!cards.length) return;
-
-    cards.forEach(function (card) {
-      card.addEventListener("click", function (e) {
-        if (e.target.closest("[data-open-service]")) return;
-        card.classList.toggle("is-flipped");
-      });
-    });
-  }
-
+  /* ------------------------------------------------------------------------
+     10. Mobile Snap Sliders
+     ------------------------------------------------------------------------ */
   function bindHorizontalSlider(cfg) {
     var track = document.getElementById(cfg.trackId);
     var bar = document.getElementById(cfg.barId);
@@ -1291,341 +1371,191 @@
     if (!track || !bar) return;
 
     var rafId = null;
-
     function getVisibleItems() {
       return Array.prototype.slice.call(track.querySelectorAll(cfg.itemSelector)).filter(function (el) {
         return !el.classList.contains("is-hidden");
       });
     }
-
     function getStep() {
       var items = getVisibleItems();
       if (items.length < 2) return track.clientWidth * 0.84;
       var step = items[1].offsetLeft - items[0].offsetLeft;
       return step > 0 ? step : track.clientWidth * 0.84;
     }
-
     function updateCounter() {
       var items = getVisibleItems();
-      if (items.length <= 1) {
-        bar.setAttribute("hidden", "");
-        return;
-      }
+      if (items.length <= 1) { bar.setAttribute("hidden", ""); return; }
       bar.removeAttribute("hidden");
-      var step = getStep();
-      var idx = Math.min(items.length - 1, Math.max(0, Math.round(track.scrollLeft / step)));
+      var idx = Math.min(items.length - 1, Math.max(0, Math.round(track.scrollLeft / getStep())));
       if (counter) counter.textContent = String(idx + 1) + " / " + String(items.length);
     }
 
-    if (prevBtn) {
-      prevBtn.addEventListener("click", function () {
-        var step = getStep();
-        if (track.scrollLeft <= 4) {
-          track.scrollTo({ left: track.scrollWidth, behavior: "smooth" });
-        } else {
-          track.scrollBy({ left: -step, behavior: "smooth" });
-        }
-      });
-    }
+    if (prevBtn) prevBtn.addEventListener("click", function () {
+      if (track.scrollLeft <= 4) track.scrollTo({ left: track.scrollWidth, behavior: "smooth" });
+      else track.scrollBy({ left: -getStep(), behavior: "smooth" });
+    });
 
-    if (nextBtn) {
-      nextBtn.addEventListener("click", function () {
-        var step = getStep();
-        var atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
-        if (atEnd) {
-          track.scrollTo({ left: 0, behavior: "smooth" });
-        } else {
-          track.scrollBy({ left: step, behavior: "smooth" });
-        }
-      });
-    }
+    if (nextBtn) nextBtn.addEventListener("click", function () {
+      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 8) track.scrollTo({ left: 0, behavior: "smooth" });
+      else track.scrollBy({ left: getStep(), behavior: "smooth" });
+    });
 
     track.addEventListener("scroll", function () {
       if (rafId) return;
-      rafId = window.requestAnimationFrame(function () {
-        rafId = null;
-        updateCounter();
-      });
+      rafId = window.requestAnimationFrame(function () { rafId = null; updateCounter(); });
     }, { passive: true });
-
-    track.addEventListener("foh:slider-refresh", function () {
-      track.scrollLeft = 0;
-      updateCounter();
-    });
-
+    track.addEventListener("foh:slider-refresh", function () { track.scrollLeft = 0; updateCounter(); });
     window.addEventListener("resize", updateCounter);
     updateCounter();
   }
 
   function initMobileSliders() {
     [
-      {
-        trackId: "foh-bento-grid",
-        barId: "foh-prac-slider-bar",
-        counterId: "foh-prac-counter",
-        prevId: "foh-prac-prev",
-        nextId: "foh-prac-next",
-        itemSelector: ".foh-card"
-      },
-      {
-        trackId: "foh-why-grid",
-        barId: "foh-why-slider-bar",
-        counterId: "foh-why-counter",
-        prevId: "foh-why-prev",
-        nextId: "foh-why-next",
-        itemSelector: ".foh-why-card"
-      },
-      {
-        trackId: "foh-mc-grid",
-        barId: "foh-mc-slider-bar",
-        counterId: "foh-mc-counter",
-        prevId: "foh-mc-prev",
-        nextId: "foh-mc-next",
-        itemSelector: ".foh-mc-card"
-      },
-      {
-        trackId: "foh-clients-grid",
-        barId: "foh-clients-slider-bar",
-        counterId: "foh-clients-counter",
-        prevId: "foh-clients-prev",
-        nextId: "foh-clients-next",
-        itemSelector: ".foh-client-tile"
-      }
+      { trackId: "foh-bento-grid", barId: "foh-prac-slider-bar", counterId: "foh-prac-counter", prevId: "foh-prac-prev", nextId: "foh-prac-next", itemSelector: ".foh-card" },
+      { trackId: "foh-mc-grid", barId: "foh-mc-slider-bar", counterId: "foh-mc-counter", prevId: "foh-mc-prev", nextId: "foh-mc-next", itemSelector: ".foh-mc-card" },
+      { trackId: "foh-clients-grid", barId: "foh-clients-slider-bar", counterId: "foh-clients-counter", prevId: "foh-clients-prev", nextId: "foh-clients-next", itemSelector: ".foh-client-tile" }
     ].forEach(bindHorizontalSlider);
   }
 
-  function initSectionScrollAnimations() {
+  /* ------------------------------------------------------------------------
+     11. GSAP + ScrollTrigger + Lenis Choreography (With Graceful Fallback)
+     ------------------------------------------------------------------------ */
+  function initGraceChoreography(preloaderReadyPromise) {
     var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reducedMotion || typeof window.IntersectionObserver !== "function") return;
+    if (reducedMotion) return;
 
-    var revealClasses = ["foh-reveal", "foh-reveal-left", "foh-reveal-right", "foh-reveal-scale"];
-
-    function settleTarget(el) {
-      el.classList.remove.apply(el.classList, revealClasses);
-      el.classList.remove("is-in-view");
-      el.style.removeProperty("--foh-reveal-delay");
-      el.style.willChange = "";
-    }
-
-    function playGroup(triggerEl, targets) {
-      if (triggerEl.getAttribute("data-scroll-triggered") === "true") return;
-      triggerEl.setAttribute("data-scroll-triggered", "true");
-      triggerEl.classList.add("is-section-seen");
-
-      targets.forEach(function (el) {
-        if (!el.classList.contains("foh-reveal")) return;
-        el.classList.add("is-in-view");
-        var settled = false;
-        function finish() {
-          if (settled) return;
-          settled = true;
-          settleTarget(el);
+    if (typeof window.Lenis === "function") {
+      try {
+        var lenis = new window.Lenis({ duration: 1.05, smoothWheel: true });
+        window.__fohLenis = lenis;
+        if (window.gsap && window.ScrollTrigger) {
+          lenis.on("scroll", window.ScrollTrigger.update);
+          window.gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
+          window.gsap.ticker.lagSmoothing(0);
+        } else {
+          function raf(time) { lenis.raf(time); window.requestAnimationFrame(raf); }
+          window.requestAnimationFrame(raf);
         }
-        el.addEventListener("animationend", finish, { once: true });
-        window.setTimeout(finish, 1150);
-      });
+      } catch (_err) { /* fallback to native scroll */ }
     }
 
-    var groups = [
-      {
-        trigger: "#services-search",
-        items: [
-          { sel: "#services-search .foh-quick-chip", dir: "up", stagger: 55, cap: 240, base: 0 },
-          { sel: "#services-search .foh-hero-profile-line", dir: "up", delay: 110 }
-        ]
-      },
-      {
-        trigger: "#masterclasses",
-        items: [
-          { sel: "#masterclasses .foh-mc-head", dir: "up", delay: 0 },
-          { sel: "#masterclasses .foh-mc-card", dir: "scale", stagger: 75, cap: 240, base: 40 },
-          { sel: "#masterclasses .foh-mc-footer", dir: "up", delay: 130 }
-        ]
-      },
-      {
-        trigger: "#track-record",
-        items: [{ sel: "#track-record .foh-metric", dir: "scale", stagger: 75, cap: 240, base: 0 }]
-      },
-      {
-        trigger: "#company-profile",
-        items: [
-          { sel: "#company-profile .foh-who-media-col", dir: "left", delay: 0 },
-          { sel: "#company-profile .foh-who-copy-col", dir: "right", delay: 75 },
-          { sel: "#company-profile .foh-profile-badge", dir: "up", stagger: 60, cap: 180, base: 110 }
-        ]
-      },
-      {
-        trigger: "#smart-tracker",
-        bgClass: true,
-        items: [{ sel: "#smart-tracker .foh-spotlight-copy", dir: "left", delay: 40 }]
-      },
-      {
-        trigger: "#hr-tools",
-        items: [
-          { sel: "#hr-tools .foh-practices-head", dir: "up", delay: 0 },
-          { sel: "#hr-tools .foh-goal-cascade-bar", dir: "up", delay: 50 },
-          { sel: "#hr-tools .foh-cascade-step", dir: "left", stagger: 75, cap: 160, base: 80 },
-          { sel: "#foh-bento-grid .foh-card", dir: "up", stagger: 70, cap: 280, base: 70 }
-        ]
-      },
-      {
-        trigger: "#job-opportunities",
-        items: [
-          { sel: "#job-opportunities .foh-jobs-heading-row", dir: "up", delay: 0 },
-          { sel: "#job-opportunities .foh-job-row", dir: "left", stagger: 70, cap: 240, base: 40 },
-          { sel: "#job-opportunities .foh-more-jobs-card", dir: "right", delay: 110 }
-        ]
-      },
-      {
-        trigger: "#resources .foh-res-sticky",
-        items: [{ sel: "#resources .foh-res-sticky-action", dir: "scale", delay: 80 }]
-      },
-      {
-        trigger: "#resources .foh-res-item:nth-child(1)",
-        items: [{ sel: "#resources .foh-res-item:nth-child(1)", dir: "up", delay: 0 }]
-      },
-      {
-        trigger: "#resources .foh-res-item:nth-child(2)",
-        items: [{ sel: "#resources .foh-res-item:nth-child(2)", dir: "up", delay: 0 }]
-      },
-      {
-        trigger: "#resources .foh-res-item:nth-child(3)",
-        items: [{ sel: "#resources .foh-res-item:nth-child(3)", dir: "up", delay: 0 }]
-      },
-      {
-        trigger: "#testimonials",
-        items: [
-          { sel: "#testimonials .foh-reviews-top", dir: "up", delay: 0 },
-          { sel: "#testimonials .foh-reviews-intro", dir: "left", delay: 60 },
-          { sel: "#testimonials .foh-reviews-viewport", dir: "right", delay: 100 }
-        ]
-      },
-      {
-        trigger: "#clients",
-        items: [
-          { sel: "#clients .foh-clients-head-row", dir: "up", delay: 0 },
-          { sel: "#clients .foh-client-tile", dir: "scale", stagger: 55, cap: 240, base: 40 }
-        ]
-      },
-      {
-        trigger: "#consultation",
-        items: [{ sel: "#consultation .foh-cta-banner", dir: "scale", delay: 0 }]
-      },
-      {
-        trigger: "#footer",
-        items: [
-          { sel: "#footer .foh-footer-brand", dir: "up", delay: 0 },
-          { sel: "#footer .foh-footer-col", dir: "up", stagger: 70, cap: 210, base: 50 }
-        ]
+    if (typeof window.gsap === "function" && typeof window.ScrollTrigger === "function") {
+      var gsap = window.gsap;
+      var ScrollTrigger = window.ScrollTrigger;
+      gsap.registerPlugin(ScrollTrigger);
+
+      preloaderReadyPromise.then(function () {
+        gsap.fromTo(".foh-hero-line-inner",
+          { yPercent: 105, opacity: 0 },
+          { yPercent: 0, opacity: 1, duration: 0.78, stagger: 0.1, ease: "power3.out", clearProps: "transform,opacity" }
+        );
+        gsap.fromTo(".foh-hero-backdrop img",
+          { scale: 1.08 },
+          { scale: 1, duration: 1.15, ease: "power2.out", clearProps: "transform" }
+        );
+      });
+
+      gsap.to(".foh-hero-backdrop img", {
+        yPercent: 8,
+        ease: "none",
+        scrollTrigger: { trigger: ".foh-hero-stage", start: "top bottom", end: "bottom top", scrub: 1 }
+      });
+
+      gsap.to(".foh-who-frame img", {
+        yPercent: -8,
+        ease: "none",
+        scrollTrigger: { trigger: "#company-profile", start: "top bottom", end: "bottom top", scrub: 1 }
+      });
+
+      gsap.to(".foh-jobs-bg", {
+        yPercent: 10,
+        ease: "none",
+        scrollTrigger: { trigger: "#job-opportunities", start: "top bottom", end: "bottom top", scrub: 1 }
+      });
+
+      var trajFill = document.getElementById("foh-traj-fill");
+      var trajMarker = document.getElementById("foh-traj-marker");
+      if (trajFill && trajMarker) {
+        gsap.fromTo([trajFill, trajMarker],
+          { width: function (i) { return i === 0 ? "18%" : undefined; }, left: function (i) { return i === 1 ? "18%" : undefined; } },
+          {
+            width: function (i) { return i === 0 ? "100%" : undefined; },
+            left: function (i) { return i === 1 ? "100%" : undefined; },
+            ease: "none",
+            scrollTrigger: { trigger: "#track-record", start: "top 82%", end: "bottom 35%", scrub: 0.8 }
+          }
+        );
       }
-    ];
 
-    var boundGroups = [];
-    var viewThreshold = window.innerHeight * 0.92;
-
-    groups.forEach(function (cfg) {
-      var triggerEl = document.querySelector(cfg.trigger);
-      if (!triggerEl) return;
-
-      var targets = [];
-      cfg.items.forEach(function (spec) {
-        var found = Array.prototype.slice.call(document.querySelectorAll(spec.sel));
-        found.forEach(function (node, idx) {
-          var delay = spec.delay != null
-            ? spec.delay
-            : Math.min((spec.base || 0) + idx * (spec.stagger || 0), (spec.base || 0) + (spec.cap || 240));
-          targets.push({ el: node, dir: spec.dir, delay: delay });
+      [
+        { trigger: "#masterclasses", targets: "#masterclasses .foh-mc-card", stagger: 0.08, y: 26 },
+        { trigger: "#track-record", targets: "#track-record .foh-metric", stagger: 0.07, y: 22 },
+        { trigger: "#job-opportunities", targets: "#job-opportunities .foh-job-row", stagger: 0.07, x: -18 },
+        { trigger: "#resources", targets: "#resources .foh-res-item", stagger: 0.1, y: 24 },
+        { trigger: "#clients", targets: "#clients .foh-client-tile", stagger: 0.05, y: 16 }
+      ].forEach(function (cfg) {
+        var nodes = document.querySelectorAll(cfg.targets);
+        if (!nodes.length) return;
+        gsap.from(nodes, {
+          y: cfg.y || 0,
+          x: cfg.x || 0,
+          opacity: 0,
+          duration: 0.62,
+          stagger: cfg.stagger,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: { trigger: cfg.trigger, start: "top 84%", once: true }
         });
       });
+      return;
+    }
 
-      if (!targets.length) return;
+    initSectionScrollAnimations();
+  }
 
-      var rect = triggerEl.getBoundingClientRect();
-      var alreadyPassedOrVisible = rect.top < viewThreshold;
-      if (alreadyPassedOrVisible) {
-        triggerEl.setAttribute("data-scroll-triggered", "true");
-        if (cfg.bgClass) triggerEl.classList.add("is-section-seen");
-        return;
-      }
-
-      if (cfg.bgClass) triggerEl.classList.add("foh-reveal-bg");
-
-      var preparedEls = targets.map(function (t) {
-        t.el.classList.add("foh-reveal");
-        if (t.dir === "left") t.el.classList.add("foh-reveal-left");
-        else if (t.dir === "right") t.el.classList.add("foh-reveal-right");
-        else if (t.dir === "scale") t.el.classList.add("foh-reveal-scale");
-        if (t.delay > 0) t.el.style.setProperty("--foh-reveal-delay", String(t.delay) + "ms");
-        return t.el;
-      });
-
-      boundGroups.push({ triggerEl: triggerEl, targets: preparedEls });
-    });
-
-    if (!boundGroups.length) return;
-
+  function initSectionScrollAnimations() {
+    if (typeof window.IntersectionObserver !== "function") return;
+    var targets = Array.prototype.slice.call(document.querySelectorAll(
+      "#masterclasses .foh-mc-card, #track-record .foh-metric, #resources .foh-res-item, #clients .foh-client-tile"
+    ));
+    if (!targets.length) return;
     document.documentElement.classList.add("foh-scroll-ready");
-
-    var observer = new IntersectionObserver(function (entries) {
+    var obs = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
-        boundGroups.forEach(function (grp) {
-          if (grp.triggerEl === entry.target) {
-            playGroup(grp.triggerEl, grp.targets);
-            observer.unobserve(grp.triggerEl);
-          }
-        });
+        entry.target.classList.add("is-in-view");
+        obs.unobserve(entry.target);
       });
-    }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
-
-    boundGroups.forEach(function (grp) {
-      observer.observe(grp.triggerEl);
-    });
-
-    function flushPassedGroups() {
-      var cutoff = window.innerHeight * 0.96;
-      boundGroups.forEach(function (grp) {
-        if (grp.triggerEl.getAttribute("data-scroll-triggered") === "true") return;
-        var rect = grp.triggerEl.getBoundingClientRect();
-        if (rect.top <= cutoff) {
-          playGroup(grp.triggerEl, grp.targets);
-          observer.unobserve(grp.triggerEl);
-        }
-      });
-    }
-
-    var bento = document.getElementById("foh-bento-grid");
-    if (bento) {
-      bento.addEventListener("foh:slider-refresh", flushPassedGroups);
-    }
-
-    var flushTicking = false;
-    window.addEventListener("scroll", function () {
-      if (flushTicking) return;
-      flushTicking = true;
-      window.requestAnimationFrame(function () {
-        flushTicking = false;
-        flushPassedGroups();
-      });
-    }, { passive: true });
-
-    document.querySelectorAll("a[href^='#']").forEach(function (anchor) {
-      anchor.addEventListener("click", function () {
-        window.setTimeout(flushPassedGroups, 320);
-      });
+    }, { threshold: 0.08 });
+    targets.forEach(function (el) {
+      el.classList.add("foh-reveal");
+      obs.observe(el);
     });
   }
 
-  document.addEventListener("DOMContentLoaded", function () {
+  function bootFutureOptions() {
+    if (window.__fohInitialized) return;
+    window.__fohInitialized = true;
+
+    var resolvePreloader;
+    var preloaderPromise = new Promise(function (res) { resolvePreloader = res; });
+
+    initPreloader(resolvePreloader);
     initScrollEffects();
-    initSectionScrollAnimations();
     initMetricsCountUp();
     initNavPopovers();
-    initMobileNav();
+    initDrawerNav();
     initSearchFilter();
-    initWhyFlipCards();
+    initStickyPracticesAndCascade();
     initMobileSliders();
     initTestimonialsCarousel();
     initModals();
-  });
+    initGraceChoreography(preloaderPromise);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bootFutureOptions);
+  } else {
+    bootFutureOptions();
+  }
 })();

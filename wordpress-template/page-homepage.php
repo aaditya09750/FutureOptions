@@ -1,57 +1,96 @@
 <?php
 /**
  * Template Name: Future Options Homepage
- * Description: WordPress-friendly custom page template for Future Options Consulting Ltd. Homepage.
- *
- * Setup:
- * 1. Copy `homepagehtml/assets` into your active theme directory as `assets/homepage/`.
- * 2. Copy `homepagehtml/wordpress-template/index-body.html` into `assets/homepage/index-body.html`.
- * 3. Copy this file (`page-homepage.php`) into your active theme root.
- * 4. In wp-admin -> Pages -> Add Page, choose "Future Options Homepage" as Template.
+ * Template Post Type: page
  */
 
-if ( ! defined( 'ABSPATH' ) ) {
-  exit;
-}
+defined( 'ABSPATH' ) || exit;
 
-$fo_asset_base = trailingslashit( get_stylesheet_directory_uri() ) . 'assets/homepage';
-?>
-<!DOCTYPE html>
+$fo_asset_base = get_stylesheet_directory_uri() . '/assets/homepage';
+
+add_action( 'wp_enqueue_scripts', function () use ( $fo_asset_base ) {
+	wp_enqueue_style(
+		'foh-google-fonts',
+		'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap',
+		array(),
+		null
+	);
+	wp_enqueue_style(
+		'foh-swiper-style',
+		$fo_asset_base . '/vendor/swiper.min.css',
+		array(),
+		'11.0.0'
+	);
+	wp_enqueue_style(
+		'foh-homepage-style',
+		$fo_asset_base . '/css/style.css',
+		array( 'foh-google-fonts', 'foh-swiper-style' ),
+		'2.0.0'
+	);
+	wp_enqueue_script(
+		'foh-gsap',
+		$fo_asset_base . '/vendor/gsap.min.js',
+		array(),
+		'3.12.5',
+		true
+	);
+	wp_enqueue_script(
+		'foh-scrolltrigger',
+		$fo_asset_base . '/vendor/ScrollTrigger.min.js',
+		array( 'foh-gsap' ),
+		'3.12.5',
+		true
+	);
+	wp_enqueue_script(
+		'foh-lenis',
+		$fo_asset_base . '/vendor/lenis.min.js',
+		array(),
+		'1.1.18',
+		true
+	);
+	wp_enqueue_script(
+		'foh-swiper',
+		$fo_asset_base . '/vendor/swiper-bundle.min.js',
+		array(),
+		'11.0.0',
+		true
+	);
+	wp_enqueue_script(
+		'foh-homepage-script',
+		$fo_asset_base . '/js/main.js',
+		array( 'foh-scrolltrigger', 'foh-lenis', 'foh-swiper' ),
+		'2.0.0',
+		true
+	);
+} );
+
+?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
-  <meta charset="<?php bloginfo( 'charset' ); ?>">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <?php wp_head(); ?>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="<?php echo esc_url( $fo_asset_base . '/css/style.css' ); ?>">
-  <script>
-    /* Optional WordPress URL overrides */
-    window.FO_CONSULT_URL = window.FO_CONSULT_URL || "";
-    window.FO_DEMO_URL = window.FO_DEMO_URL || "";
-    window.FO_PROFILE_URL = window.FO_PROFILE_URL || "";
-    window.FO_JOBS_URL = window.FO_JOBS_URL || "";
-    window.FO_CANDIDATE_URL = window.FO_CANDIDATE_URL || "";
-    window.FO_RESOURCES_URL = window.FO_RESOURCES_URL || "";
-    window.FO_PRIVACY_URL = window.FO_PRIVACY_URL || "";
-    window.FO_COOKIES_URL = window.FO_COOKIES_URL || "";
-  </script>
+	<meta charset="<?php bloginfo( 'charset' ); ?>">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+	<?php wp_head(); ?>
 </head>
 <body <?php body_class( 'foh-page' ); ?> id="top">
 <?php wp_body_open(); ?>
-
 <?php
-  $html_file = get_stylesheet_directory() . '/assets/homepage/index-body.html';
-  if ( file_exists( $html_file ) ) {
-    $markup = file_get_contents( $html_file );
-    echo str_replace( 'assets/', esc_url( $fo_asset_base ) . '/', $markup );
-  } else {
-    echo '<main class="foh-container" style="padding:48px 24px"><h1>Future Options Consulting Ltd.</h1><p>Upload <code>index-body.html</code> into <code>assets/homepage/</code> inside your active theme.</p></main>';
-  }
+$fo_body_file = __DIR__ . '/index-body.html';
+if ( file_exists( $fo_body_file ) ) {
+	$fo_body_html = file_get_contents( $fo_body_file );
+	$fo_body_html = str_replace( 'assets/', $fo_asset_base . '/', $fo_body_html );
+	echo $fo_body_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+}
 ?>
-
-<script src="<?php echo esc_url( $fo_asset_base . '/js/main.js' ); ?>" defer></script>
+<script>
+window.FO_CONSULT_URL   = "<?php echo esc_url( home_url( '/contact-us/' ) ); ?>";
+window.FO_DEMO_URL      = "<?php echo esc_url( home_url( '/contact-us/' ) ); ?>";
+window.FO_PROFILE_URL   = "<?php echo esc_url( home_url( '/about-us/' ) ); ?>";
+window.FO_JOBS_URL      = "<?php echo esc_url( home_url( '/jobs/' ) ); ?>";
+window.FO_CANDIDATE_URL = "<?php echo esc_url( home_url( '/candidate-registration/' ) ); ?>";
+window.FO_RESOURCES_URL = "<?php echo esc_url( home_url( '/resources/' ) ); ?>";
+window.FO_PRIVACY_URL   = "<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>";
+window.FO_COOKIES_URL   = "<?php echo esc_url( home_url( '/cookie-policy/' ) ); ?>";
+</script>
 <?php wp_footer(); ?>
 </body>
 </html>
